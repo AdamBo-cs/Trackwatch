@@ -1,0 +1,18 @@
+{
+    "Barbellrow": 0,
+    "Benchpress": 1,
+    "Curlbiceps": 2,
+    "Hipthrust": 3,
+    "Inclinedbenchpress": 4,
+    "Lateralraise": 5,
+    "Latpulldown": 6,
+    "Militarypress": 7,
+    "Nothing": 8,
+    "Onearmdumbellrow": 9,
+    "Overheadtricepsextension": 10,
+    "Pecfly": 11,
+    "RDL": 12,
+    "Reardelt": 13,
+    "Squat": 14,
+    "Underhandtricepsextension": 15
+}

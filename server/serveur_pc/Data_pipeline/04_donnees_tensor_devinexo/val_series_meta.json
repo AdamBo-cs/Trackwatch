@@ -1,0 +1,471 @@
+[
+    {
+        "series_id": 0,
+        "filename": "Barbellrow_20260729_133857_trimmed.csv",
+        "label": "Barbellrow",
+        "class_id": 0,
+        "num_windows": 23
+    },
+    {
+        "series_id": 1,
+        "filename": "Barbellrow_20260801_123627_trimmed.csv",
+        "label": "Barbellrow",
+        "class_id": 0,
+        "num_windows": 39
+    },
+    {
+        "series_id": 2,
+        "filename": "Barbellrow_20260801_124000_trimmed.csv",
+        "label": "Barbellrow",
+        "class_id": 0,
+        "num_windows": 36
+    },
+    {
+        "series_id": 3,
+        "filename": "Barbellrow_20260806_113135_trimmed.csv",
+        "label": "Barbellrow",
+        "class_id": 0,
+        "num_windows": 28
+    },
+    {
+        "series_id": 4,
+        "filename": "Barbellrow_20260806_113411_trimmed.csv",
+        "label": "Barbellrow",
+        "class_id": 0,
+        "num_windows": 38
+    },
+    {
+        "series_id": 5,
+        "filename": "Benchpress_20260721_193836_trimmed.csv",
+        "label": "Benchpress",
+        "class_id": 1,
+        "num_windows": 26
+    },
+    {
+        "series_id": 6,
+        "filename": "Benchpress_20260721_194305_trimmed.csv",
+        "label": "Benchpress",
+        "class_id": 1,
+        "num_windows": 31
+    },
+    {
+        "series_id": 7,
+        "filename": "Benchpress_20260801_114610_trimmed.csv",
+        "label": "Benchpress",
+        "class_id": 1,
+        "num_windows": 18
+    },
+    {
+        "series_id": 8,
+        "filename": "Benchpress_20260808_132148_trimmed.csv",
+        "label": "Benchpress",
+        "class_id": 1,
+        "num_windows": 16
+    },
+    {
+        "series_id": 9,
+        "filename": "Curlbiceps_20260725_134909_trimmed.csv",
+        "label": "Curlbiceps",
+        "class_id": 2,
+        "num_windows": 38
+    },
+    {
+        "series_id": 10,
+        "filename": "Curlbiceps_20260729_133254_trimmed.csv",
+        "label": "Curlbiceps",
+        "class_id": 2,
+        "num_windows": 47
+    },
+    {
+        "series_id": 11,
+        "filename": "Curlbiceps_20260801_124237_trimmed.csv",
+        "label": "Curlbiceps",
+        "class_id": 2,
+        "num_windows": 41
+    },
+    {
+        "series_id": 12,
+        "filename": "Curlbiceps_20260806_122330_trimmed.csv",
+        "label": "Curlbiceps",
+        "class_id": 2,
+        "num_windows": 44
+    },
+    {
+        "series_id": 13,
+        "filename": "Curlbiceps_20260808_143616_trimmed.csv",
+        "label": "Curlbiceps",
+        "class_id": 2,
+        "num_windows": 56
+    },
+    {
+        "series_id": 14,
+        "filename": "Hipthrust_20260807_210334_trimmed.csv",
+        "label": "Hipthrust",
+        "class_id": 3,
+        "num_windows": 34
+    },
+    {
+        "series_id": 15,
+        "filename": "Inclinedbenchpress_20260725_124926_trimmed.csv",
+        "label": "Inclinedbenchpress",
+        "class_id": 4,
+        "num_windows": 26
+    },
+    {
+        "series_id": 16,
+        "filename": "Lateralraise_20260728_195444_trimmed.csv",
+        "label": "Lateralraise",
+        "class_id": 5,
+        "num_windows": 17
+    },
+    {
+        "series_id": 17,
+        "filename": "Lateralraise_20260804_175828_trimmed.csv",
+        "label": "Lateralraise",
+        "class_id": 5,
+        "num_windows": 30
+    },
+    {
+        "series_id": 18,
+        "filename": "Lateralraise_20260808_142116_trimmed.csv",
+        "label": "Lateralraise",
+        "class_id": 5,
+        "num_windows": 47
+    },
+    {
+        "series_id": 19,
+        "filename": "Latpulldown_20260718_153500_trimmed.csv",
+        "label": "Latpulldown",
+        "class_id": 6,
+        "num_windows": 35
+    },
+    {
+        "series_id": 20,
+        "filename": "Latpulldown_20260725_131636_trimmed.csv",
+        "label": "Latpulldown",
+        "class_id": 6,
+        "num_windows": 29
+    },
+    {
+        "series_id": 21,
+        "filename": "Latpulldown_20260806_114749_trimmed.csv",
+        "label": "Latpulldown",
+        "class_id": 6,
+        "num_windows": 48
+    },
+    {
+        "series_id": 22,
+        "filename": "Latpulldown_20260808_140023_trimmed.csv",
+        "label": "Latpulldown",
+        "class_id": 6,
+        "num_windows": 41
+    },
+    {
+        "series_id": 23,
+        "filename": "Latpulldown_20260808_140402_trimmed.csv",
+        "label": "Latpulldown",
+        "class_id": 6,
+        "num_windows": 40
+    },
+    {
+        "series_id": 24,
+        "filename": "Militarypress_20260721_200621_trimmed.csv",
+        "label": "Militarypress",
+        "class_id": 7,
+        "num_windows": 24
+    },
+    {
+        "series_id": 25,
+        "filename": "Militarypress_20260721_201120_trimmed.csv",
+        "label": "Militarypress",
+        "class_id": 7,
+        "num_windows": 16
+    },
+    {
+        "series_id": 26,
+        "filename": "Militarypress_20260804_173510_trimmed.csv",
+        "label": "Militarypress",
+        "class_id": 7,
+        "num_windows": 23
+    },
+    {
+        "series_id": 27,
+        "filename": "Nothing_20260717_103828_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 5
+    },
+    {
+        "series_id": 28,
+        "filename": "Nothing_20260717_104506_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 6
+    },
+    {
+        "series_id": 29,
+        "filename": "Nothing_20260717_104506_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 1
+    },
+    {
+        "series_id": 30,
+        "filename": "Nothing_20260717_110250_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 1
+    },
+    {
+        "series_id": 31,
+        "filename": "Nothing_20260717_110554_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 2
+    },
+    {
+        "series_id": 32,
+        "filename": "Nothing_20260721_201948_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 4
+    },
+    {
+        "series_id": 33,
+        "filename": "Nothing_20260722_133021_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 5
+    },
+    {
+        "series_id": 34,
+        "filename": "Nothing_20260722_134010_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 5
+    },
+    {
+        "series_id": 35,
+        "filename": "Nothing_20260722_134010_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 8
+    },
+    {
+        "series_id": 36,
+        "filename": "Nothing_20260722_142223_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 3
+    },
+    {
+        "series_id": 37,
+        "filename": "Nothing_20260722_142616_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 1
+    },
+    {
+        "series_id": 38,
+        "filename": "Nothing_20260724_130329_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 12
+    },
+    {
+        "series_id": 39,
+        "filename": "Nothing_20260725_125350_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 15
+    },
+    {
+        "series_id": 40,
+        "filename": "Nothing_20260725_131230_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 3
+    },
+    {
+        "series_id": 41,
+        "filename": "Nothing_20260725_131230_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 5
+    },
+    {
+        "series_id": 42,
+        "filename": "Nothing_20260725_133742_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 1
+    },
+    {
+        "series_id": 43,
+        "filename": "Nothing_20260728_193046_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 11
+    },
+    {
+        "series_id": 44,
+        "filename": "Nothing_20260729_125245_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 3
+    },
+    {
+        "series_id": 45,
+        "filename": "Nothing_20260801_115102_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 15
+    },
+    {
+        "series_id": 46,
+        "filename": "Nothing_20260804_175828_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 1
+    },
+    {
+        "series_id": 47,
+        "filename": "Nothing_20260806_122723_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 1
+    },
+    {
+        "series_id": 48,
+        "filename": "Nothing_20260806_124330_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 145
+    },
+    {
+        "series_id": 49,
+        "filename": "Nothing_20260806_125635_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 13
+    },
+    {
+        "series_id": 50,
+        "filename": "Nothing_20260808_132148_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 18
+    },
+    {
+        "series_id": 51,
+        "filename": "Nothing_20260808_140402_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 9
+    },
+    {
+        "series_id": 52,
+        "filename": "Nothing_20260808_141423_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 3
+    },
+    {
+        "series_id": 53,
+        "filename": "Onearmdumbellrow_20260722_140538_trimmed.csv",
+        "label": "Onearmdumbellrow",
+        "class_id": 9,
+        "num_windows": 28
+    },
+    {
+        "series_id": 54,
+        "filename": "Overheadtricepsextension_20260804_181448_trimmed.csv",
+        "label": "Overheadtricepsextension",
+        "class_id": 10,
+        "num_windows": 24
+    },
+    {
+        "series_id": 55,
+        "filename": "Pecfly_20260717_110554_trimmed.csv",
+        "label": "Pecfly",
+        "class_id": 11,
+        "num_windows": 25
+    },
+    {
+        "series_id": 56,
+        "filename": "Pecfly_20260728_193338_trimmed.csv",
+        "label": "Pecfly",
+        "class_id": 11,
+        "num_windows": 29
+    },
+    {
+        "series_id": 57,
+        "filename": "Pecfly_20260801_122507_trimmed.csv",
+        "label": "Pecfly",
+        "class_id": 11,
+        "num_windows": 33
+    },
+    {
+        "series_id": 58,
+        "filename": "Pecfly_20260804_172156_trimmed.csv",
+        "label": "Pecfly",
+        "class_id": 11,
+        "num_windows": 32
+    },
+    {
+        "series_id": 59,
+        "filename": "RDL_20260727_134357_trimmed.csv",
+        "label": "RDL",
+        "class_id": 12,
+        "num_windows": 35
+    },
+    {
+        "series_id": 60,
+        "filename": "Reardelt_20260729_130645_trimmed.csv",
+        "label": "Reardelt",
+        "class_id": 13,
+        "num_windows": 22
+    },
+    {
+        "series_id": 61,
+        "filename": "Reardelt_20260729_131839_trimmed.csv",
+        "label": "Reardelt",
+        "class_id": 13,
+        "num_windows": 40
+    },
+    {
+        "series_id": 62,
+        "filename": "Reardelt_20260806_120912_trimmed.csv",
+        "label": "Reardelt",
+        "class_id": 13,
+        "num_windows": 40
+    },
+    {
+        "series_id": 63,
+        "filename": "Squat_20260720_122808_trimmed.csv",
+        "label": "Squat",
+        "class_id": 14,
+        "num_windows": 26
+    },
+    {
+        "series_id": 64,
+        "filename": "Squat_20260727_131737_trimmed.csv",
+        "label": "Squat",
+        "class_id": 14,
+        "num_windows": 33
+    },
+    {
+        "series_id": 65,
+        "filename": "Squat_20260727_132725_trimmed.csv",
+        "label": "Squat",
+        "class_id": 14,
+        "num_windows": 22
+    },
+    {
+        "series_id": 66,
+        "filename": "Underhandtricepsextension_20260804_180100_trimmed.csv",
+        "label": "Underhandtricepsextension",
+        "class_id": 15,
+        "num_windows": 25
+    }
+]
