@@ -5,132 +5,154 @@
 </div>
 
 <p align="center">
-  <em>Compatibility Note: This application is designed for Android Wear OS smartwatches (Wear OS 3.0 / API Level 30 and above).</em>
+  <em>Compatibility Note: The wearable application targets Android Wear OS smartwatches (Wear OS 3.0 / API Level 30 and above).</em>
 </p>
 
-The goal of this project is to automatically recognize and count weightlifting exercises (Push-ups, Squats, Pull-ups, etc.) using the inertial measurement unit (IMU) sensors of an Android Wear OS smartwatch.
+> **Documentation:** See [`GUIDE_LANCEMENT_ET_TODO.md`](GUIDE_LANCEMENT_ET_TODO.md) for setup, run instructions, and the development roadmap, and [`architecture.md`](architecture.md) for system architecture and data flows.
 
-## Description
+TrackWatch is an end-to-end weightlifting tracking and biomechanical analysis system powered by the inertial measurement unit (IMU) sensors of an Android Wear OS smartwatch. It combines on-device Deep Learning exercise classification, digital signal processing (DSP), biomechanical kinematics (ZPUT), a FastAPI backend, and a React analytics web application.
 
-The raw signal from the smartwatch is a multivariate time series containing 3-axis acceleration and 3-axis angular velocity:
+## Ecosystem Overview
+
+1. **Wear OS App (`android_app/`)**
+   - **Smart Mode (On-device AI):** Captures 6-axis IMU streams into memory, interpolates to 50 Hz, runs a TensorFlow Lite 1D CNN (`modele_trackwatch.tflite`) across 16 exercise classes (including a `Nothing` rest class), and lets the user confirm the exercise, load (kg), and manual reps before saving locally.
+   - **Local Mode (Raw Collection):** Manually selects an exercise and logs raw timestamped accelerometer and gyroscope events to CSV for training dataset creation.
+   - **Wi-Fi Sync:** Uploads stored CSV files to the local FastAPI backend over HTTP (`POST /api/upload/training` and `POST /api/upload/analyze`).
+
+2. **Python Backend & DSP/ML Pipelines (`server/`)**
+   - **REST API (`server/serveur_pc/api/`):** FastAPI + SQLAlchemy server (SQLite by default, PostgreSQL via `DATABASE_URL`). Receives CSV uploads, runs the asynchronous ZPUT biomechanical pipeline (`BackgroundTasks`), stores set KPIs in the database, and exports 50 Hz time-series JSON files for the frontend.
+   - **Offline ML Data Pipeline (`server/serveur_pc/Data_pipeline/`):** Resampling and Butterworth filtering (`data_01_02.py`), Disjoint Template Matching / STAC endpoint detection and interactive trimming (`data_02_03.py`, `data_02_03_interactive.py`), sliding-window 3D tensor generation (`data_03_04.py`, `data_03_04bis.py`), peak-detection prototyping (`findpeaksv1.py`), and 1D CNN training (`training_cnn.ipynb`).
+   - **Biomechanical Analysis (`server/serveur_pc/Radar_chart/`):** Principal Component Analysis (`data_ACP_converter.py`) and 2-pass anti-drift ZUPT/ZPUT integration (`integration.py`) computing concentric velocity, amplitude, eccentric/concentric tempo, and PC3 stability across 15+ exercises.
+
+3. **Web Application (`frontend/`)**
+   - React 19, Vite, Tailwind CSS, and Recharts dashboard with 5 views (`Training`, `History`, `AI Coach`, `Le Labo`, `Profile`).
+   - Interactive `History` view with a Focus State dashboard displaying set KPIs and concentric velocity curves fetched from the API.
+
+## Signal Processing and ML Methodology
+
+The raw smartwatch signal is a 6-channel multivariate time series containing 3-axis acceleration and 3-axis angular velocity:
 
 $$
 S(t) = [A_x(t), A_y(t), A_z(t), G_x(t), G_y(t), G_z(t)]
 $$
 
-The project architecture is divided into two distinct components: a strict digital signal processing (DSP) pipeline to structure the data, followed by a Deep Learning model for temporal classification.
+### 1. Resampling and Filtering
 
-### 1. Data Preprocessing Pipeline
+Android sensor events are event-driven and irregularly spaced. Raw recordings are linearly interpolated to a constant sampling rate of $f_s = 50\text{ Hz}$ and filtered with a 4th-order zero-phase low-pass Butterworth filter ($f_c = 10\text{ Hz}$) to remove high-frequency mechanical noise while preserving human motion.
 
-Android sensor events are event-driven, irregular, and highly susceptible to mechanical noise. The preprocessing pipeline aims to transform these raw inputs into structured 3D tensors.
+### 2. Endpoint Detection (Disjoint Template Matching / STAC)
 
-#### 1.1 Resampling and Filtering
-
-The data is first mathematically resampled using linear interpolation to achieve a constant sampling rate of $f_s = 50 \text{ Hz}$.
-To isolate human motion from mechanical shocks, a 4th-order low-pass Butterworth filter is applied to the signal.
-
-#### 1.2 Endpoint Detection (Disjoint Template Matching)
-
-To ensure the neural network strictly learns the active phases of an exercise and ignores the "setup" or "rest" periods, the continuous data stream is automatically segmented. First, we compute the signal magnitude (L2-norm) for both sensors to ensure orientation invariance:
+To isolate active repetitions from setup and rest periods, the pipeline computes either sensor L2 magnitudes:
 
 $$
 M(t) = \sqrt{X(t)^2 + Y(t)^2 + Z(t)^2}
 $$
 
-Instead of relying on standard autocorrelation, we use a **Disjoint Template Matching** algorithm. For a given time $t$, a reference window $W_{ref}$ (e.g., 2 seconds) is extracted. We scan the rest of the signal to find the highest similarity, strictly avoiding any overlapping windows ($W_{test} \cap W_{ref} = \emptyset$). The similarity is calculated using the local Pearson Correlation Coefficient to normalize intensity and remove gravitational bias:
+or axis-wise scores within a local horizon. For each reference window $W_{ref}$, the algorithm scans non-overlapping candidate windows ($W_{test} \cap W_{ref} = \emptyset$) and computes the maximum local Pearson correlation coefficient:
 
 $$
 r = \frac{\sum (W_{ref} - \mu_{ref})(W_{test} - \mu_{test})}{\sqrt{\sum (W_{ref} - \mu_{ref})^2 \sum (W_{test} - \mu_{test})^2}}
 $$
 
-To account for exercises that are either purely linear (Squats) or highly rotational (Bicep Curls), we use a sensor fusion approach. The algorithm evaluates the periodicity score for both the accelerometer and the gyroscope, retaining the maximum value:
+Using sensor fusion across accelerometer and gyroscope channels:
 
 $$
 Score(t) = \max(r_{acc}(t), r_{gyr}(t))
 $$
 
-The recording is trimmed to keep only the continuous timeframe where $Score(t) > \text{Threshold}$ (with added safety padding) to ensure the neural network only learns from active, rhythmic repetitions.
+Segments where $Score(t) > \text{Threshold}$ (with safety padding) are retained as the active set, while surrounding segments are exported under the `Nothing` (Null) class.
 
+### 3. Two-Pass Anti-Drift Kinematics (ZUPT / ZPUT)
 
-### 2. Machine Learning Architecture
+After projecting IMU axes onto principal components (PCA), kinematics are reconstructed in two passes:
+- **Pass 1 (Discovery):** Hysteresis peak detection and low-variance rest anchors bound linear drift correction during integration to identify `TOP` and `BOTTOM` extrema for each repetition.
+- **Pass 2 (Top-to-Top Refinement):** Each repetition is locally re-integrated from start to end with linear drift removal on both velocity (ZUPT) and position (ZPUT), yielding amplitude (cm or degrees), peak/mean concentric velocity, active tempo, and PC2/PC3 stability variance.
 
-The classification of the structured windows is handled by a hybrid **1D CNN + LSTM** Deep Learning architecture.
+### 4. Deep Learning Classification
 
-*   **Feature Extraction (1D CNN):** A 1D Convolutional Neural Network is applied across the time dimension to automatically extract spatial features and local patterns (e.g., sudden acceleration peaks, smooth deceleration curves) from the 6-channel raw IMU data without manual feature engineering.
-*   **Temporal Dynamics (LSTM):** Long Short-Term Memory layers process the sequence of features extracted by the CNN. The LSTM is crucial for capturing the chronological evolution of the exercise (differentiating the eccentric phase from the concentric phase).
-*   **Null Class Rejection:** The output layer uses a Softmax activation function. A critical aspect of the training phase is the inclusion of a "Null Class" (Resting/Walking/Random Arm Movements) to act as a noise rejection threshold, preventing false positives when the user is not actively exercising.
+Sliding windows (4 s at 50 Hz, 80% overlap, shape `(200, 6)`) feed a 1D Convolutional Neural Network (2 Conv1D + MaxPooling1D blocks, Dense(128), Dropout(0.5), Softmax output) trained with a `Nothing` class for rest/noise rejection. The trained model is exported to TensorFlow Lite (`modele_trackwatch.tflite`) and executed directly on the smartwatch using window-averaged probability voting with a 20% confidence threshold.
 
-## Before executing the code
+## Repository Structure
 
-If you have the permission, you will first need to clone the repository:
+```text
+Trackwatch/
+├── run_server.py                 # FastAPI backend entry point
+├── README.md                     # Project overview (English)
+├── architecture.md               # Detailed architecture & DB schema (French)
+├── GUIDE_LANCEMENT_ET_TODO.md    # Setup, launch guide & roadmap (French)
+├── android_app/                  # Wear OS application (Kotlin + TFLite)
+├── frontend/                     # Web application (React 19 + Vite + Tailwind + Recharts)
+├── server/
+│   ├── requirements.txt          # Python dependencies
+│   ├── .env.example              # Optional PostgreSQL DATABASE_URL template
+│   └── serveur_pc/
+│       ├── api/                  # FastAPI routes, SQLAlchemy models, ZPUT service
+│       ├── Data_pipeline/        # Offline DSP preprocessing, STAC trimming, tensor builder, CNN notebook
+│       └── Radar_chart/          # Offline PCA & 2-pass ZPUT biomechanical scripts
+├── assets/                       # Project logos
+└── design/                       # WebApp UI mockups
+```
+
+## Quick Start
+
+### 1. Clone the Repository
 
 ```bash
 git clone git@github.com:AdamBo-cs/TrackWatch.git
+cd TrackWatch
 ```
 
-### 1. PC Configuration
+### 2. Backend Setup and Launch
 
-Install the Python packages needed through pip:
+Install Python dependencies and start the FastAPI server from the repository root:
 
 ```bash
-pip install -r requirements.txt
+pip install -r server/requirements.txt
+python run_server.py
 ```
 
-### 2. Android App Configuration
+The API listens on `http://0.0.0.0:8000` with Swagger documentation at `http://localhost:8000/docs`.
 
-Before installing the app on the watch, you must update the IP address to match your PC's local IP address (e.g., `192.168.X.X`) so the watch can send the data.
-Open the project in Android Studio and update the `pcIpAddress` variable in:
-
-*   `app/src/main/java/.../MenuLocalActivity.kt`
-*   `app/src/main/java/.../EnregistrementActivity.kt`
-
-### 3. Smartwatch Installation (Wireless ADB)
-
-To install the application directly onto your Wear OS smartwatch over Wi-Fi, you must enable **Developer Options** and **Wireless Debugging** on the watch. The connection is a two-step process:
-
-**Step 1: Pairing**
-Navigate to "Pair new device" in the watch's Wireless Debugging menu. Note the IP, Port, and Wi-Fi pairing code displayed. In your terminal, run:
+### 3. Frontend Setup and Launch
 
 ```bash
-adb pair 192.168.X.X:PORT
+cd frontend
+npm install
+npm run dev
 ```
 
-*(You will be prompted to enter the Wi-Fi pairing code).*
+The web app runs at `http://localhost:5173`.
 
-**Step 2: Connecting and Installing**
-Go back to the main Wireless Debugging screen on the watch and note the new connection Port (it is different from the pairing port). Run:
+### 4. Wear OS Configuration and Installation (Wireless ADB)
 
-```bash
-adb connect 192.168.X.X:NEW_PORT
-adb install app/build/outputs/apk/debug/app-debug.apk
-```
-
-### 4. Run the Server
-
-Finally, run the local PC server and wait for the smartwatch data transmission:
+1. Find your PC's local IPv4 address (`ipconfig` on Windows) and set `SERVER_IP` in `android_app/app/src/main/java/com/example/trackwatch/presentation/GestionFichiersActivity.kt`.
+2. Build the APK in Android Studio (`android_app/`).
+3. Enable **Developer Options** and **Wireless Debugging** on the watch, then pair and install:
 
 ```bash
-python serveur_pc/serveur_fichiers.py
+adb pair 192.168.X.X:PAIRING_PORT
+adb connect 192.168.X.X:CONNECT_PORT
+adb install android_app/app/build/outputs/apk/debug/app-debug.apk
 ```
 
 ## Roadmap
 
-*   [x] **Objective 1: Data Collection and Wear OS App**
-    *   UI implementation for exercise selection and countdown
-    *   High-frequency recording of Accelerometer and Gyroscope
-    *   Local CSV saving and UDP/TCP transmission to PC
-*   [x] **Objective 2: Signal Processing Pipeline**
-    *   Interpolation to constant timestamp steps (50 Hz)
-    *   Low-pass filtering to remove sensor noise
-    *   Automated endpoint detection using disjoint template matching
-    *   Overlapping sliding windows for 3D tensor creation
-*   [ ] **Objective 3: Repetition Counting via Peak Detection**
-    *   Implementation of targeted 1D peak detection on the dominant axis
-    *   Algorithm integration alongside the classifier's output state
-*   [ ] **Objective 4: Artificial Intelligence Implementation**
-    *   Creation of a "Null Class" (Rest/Walking) to prevent false positives
-    *   Development and training of a 1D CNN
-    *   Development and training of a hybrid 1D CNN + LSTM model
-*   [ ] **Objective 5: On-device Deployment**
-    *   Exporting the trained model to TensorFlow Lite (TFLite)
-    *   Running local inferences directly on the Wear OS device
+- [x] **Wear OS Data Collection & On-Device Inference**
+  - Dual capture flow: Local mode (raw CSV) and Smart mode (TFLite 1D CNN classification + weight/rep picker)
+  - 50 Hz IMU recording and Wi-Fi HTTP synchronization to FastAPI
+- [x] **Offline DSP, STAC & Biomechanical Pipeline**
+  - 50 Hz linear interpolation and 4th-order Butterworth low-pass filtering
+  - Disjoint Template Matching (STAC) and interactive PyQtGraph trimming tool with `Nothing` class generation
+  - Sliding-window 3D tensor generation and 1D CNN training
+  - PCA projection and 2-pass ZUPT/ZPUT kinematic integration
+- [x] **Backend API & Initial WebApp**
+  - FastAPI upload and query endpoints backed by SQLAlchemy (SQLite / PostgreSQL)
+  - Background ZPUT processing and JSON time-series export
+  - React History view with interactive Focus State velocity charts
+- [ ] **Pipeline Unification & Metadata Parsing**
+  - Route `/api/upload/analyze` (Smart CSV format) through the ZPUT service and parse exercise, weight, and reps from filenames
+  - Port full PCA and all exercise presets from `Radar_chart/integration.py` into `api/services.py`
+- [ ] **WebApp & Watch Polishing**
+  - Complete `Training`, `AI Coach`, `Le Labo`, and `Profile` views and configure `VITE_API_URL`
+  - Add on-watch server IP configuration UI, haptic feedback, and remove legacy TCP upload code
+  - Port real-time repetition counting (`findpeaksv1.py`) to Kotlin

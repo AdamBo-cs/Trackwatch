@@ -1,0 +1,1670 @@
+[
+    {
+        "filename": "Barbellrow_20260718_151903_trimmed.csv",
+        "label": "Barbellrow",
+        "class_id": 0,
+        "num_windows": 20
+    },
+    {
+        "filename": "Barbellrow_20260718_152054_trimmed.csv",
+        "label": "Barbellrow",
+        "class_id": 0,
+        "num_windows": 28
+    },
+    {
+        "filename": "Barbellrow_20260718_152327_trimmed.csv",
+        "label": "Barbellrow",
+        "class_id": 0,
+        "num_windows": 25
+    },
+    {
+        "filename": "Barbellrow_20260718_152657_trimmed.csv",
+        "label": "Barbellrow",
+        "class_id": 0,
+        "num_windows": 28
+    },
+    {
+        "filename": "Barbellrow_20260718_153009_trimmed.csv",
+        "label": "Barbellrow",
+        "class_id": 0,
+        "num_windows": 26
+    },
+    {
+        "filename": "Barbellrow_20260725_132229_trimmed.csv",
+        "label": "Barbellrow",
+        "class_id": 0,
+        "num_windows": 25
+    },
+    {
+        "filename": "Barbellrow_20260725_132535_trimmed.csv",
+        "label": "Barbellrow",
+        "class_id": 0,
+        "num_windows": 31
+    },
+    {
+        "filename": "Barbellrow_20260725_132931_trimmed.csv",
+        "label": "Barbellrow",
+        "class_id": 0,
+        "num_windows": 31
+    },
+    {
+        "filename": "Barbellrow_20260725_133306_trimmed.csv",
+        "label": "Barbellrow",
+        "class_id": 0,
+        "num_windows": 25
+    },
+    {
+        "filename": "Barbellrow_20260729_134148_trimmed.csv",
+        "label": "Barbellrow",
+        "class_id": 0,
+        "num_windows": 26
+    },
+    {
+        "filename": "Barbellrow_20260729_134530_trimmed.csv",
+        "label": "Barbellrow",
+        "class_id": 0,
+        "num_windows": 23
+    },
+    {
+        "filename": "Barbellrow_20260729_134906_trimmed.csv",
+        "label": "Barbellrow",
+        "class_id": 0,
+        "num_windows": 22
+    },
+    {
+        "filename": "Barbellrow_20260801_122957_trimmed.csv",
+        "label": "Barbellrow",
+        "class_id": 0,
+        "num_windows": 38
+    },
+    {
+        "filename": "Barbellrow_20260801_123247_trimmed.csv",
+        "label": "Barbellrow",
+        "class_id": 0,
+        "num_windows": 40
+    },
+    {
+        "filename": "Barbellrow_20260806_112912_trimmed.csv",
+        "label": "Barbellrow",
+        "class_id": 0,
+        "num_windows": 31
+    },
+    {
+        "filename": "Barbellrow_20260806_113752_trimmed.csv",
+        "label": "Barbellrow",
+        "class_id": 0,
+        "num_windows": 30
+    },
+    {
+        "filename": "Barbellrow_20260806_114020_trimmed.csv",
+        "label": "Barbellrow",
+        "class_id": 0,
+        "num_windows": 33
+    },
+    {
+        "filename": "Barbellrow_20260806_123735_trimmed.csv",
+        "label": "Barbellrow",
+        "class_id": 0,
+        "num_windows": 39
+    },
+    {
+        "filename": "Barbellrow_20260806_124330_trimmed.csv",
+        "label": "Barbellrow",
+        "class_id": 0,
+        "num_windows": 31
+    },
+    {
+        "filename": "Benchpress_20260717_103828_trimmed.csv",
+        "label": "Benchpress",
+        "class_id": 1,
+        "num_windows": 13
+    },
+    {
+        "filename": "Benchpress_20260717_104117_trimmed.csv",
+        "label": "Benchpress",
+        "class_id": 1,
+        "num_windows": 27
+    },
+    {
+        "filename": "Benchpress_20260717_104506_trimmed.csv",
+        "label": "Benchpress",
+        "class_id": 1,
+        "num_windows": 33
+    },
+    {
+        "filename": "Benchpress_20260717_104921_trimmed.csv",
+        "label": "Benchpress",
+        "class_id": 1,
+        "num_windows": 30
+    },
+    {
+        "filename": "Benchpress_20260717_105437_trimmed.csv",
+        "label": "Benchpress",
+        "class_id": 1,
+        "num_windows": 26
+    },
+    {
+        "filename": "Benchpress_20260721_192940_trimmed.csv",
+        "label": "Benchpress",
+        "class_id": 1,
+        "num_windows": 35
+    },
+    {
+        "filename": "Benchpress_20260721_193336_trimmed.csv",
+        "label": "Benchpress",
+        "class_id": 1,
+        "num_windows": 25
+    },
+    {
+        "filename": "Benchpress_20260801_115102_trimmed.csv",
+        "label": "Benchpress",
+        "class_id": 1,
+        "num_windows": 19
+    },
+    {
+        "filename": "Benchpress_20260801_115640_trimmed.csv",
+        "label": "Benchpress",
+        "class_id": 1,
+        "num_windows": 32
+    },
+    {
+        "filename": "Benchpress_20260801_120258_trimmed.csv",
+        "label": "Benchpress",
+        "class_id": 1,
+        "num_windows": 38
+    },
+    {
+        "filename": "Benchpress_20260804_163653_trimmed.csv",
+        "label": "Benchpress",
+        "class_id": 1,
+        "num_windows": 17
+    },
+    {
+        "filename": "Benchpress_20260804_164022_trimmed.csv",
+        "label": "Benchpress",
+        "class_id": 1,
+        "num_windows": 18
+    },
+    {
+        "filename": "Benchpress_20260804_164332_trimmed.csv",
+        "label": "Benchpress",
+        "class_id": 1,
+        "num_windows": 23
+    },
+    {
+        "filename": "Benchpress_20260804_164822_trimmed.csv",
+        "label": "Benchpress",
+        "class_id": 1,
+        "num_windows": 24
+    },
+    {
+        "filename": "Benchpress_20260808_131848_trimmed.csv",
+        "label": "Benchpress",
+        "class_id": 1,
+        "num_windows": 20
+    },
+    {
+        "filename": "Curlbiceps_20260722_141438_trimmed.csv",
+        "label": "Curlbiceps",
+        "class_id": 2,
+        "num_windows": 36
+    },
+    {
+        "filename": "Curlbiceps_20260722_141805_trimmed.csv",
+        "label": "Curlbiceps",
+        "class_id": 2,
+        "num_windows": 50
+    },
+    {
+        "filename": "Curlbiceps_20260722_142223_trimmed.csv",
+        "label": "Curlbiceps",
+        "class_id": 2,
+        "num_windows": 23
+    },
+    {
+        "filename": "Curlbiceps_20260722_142616_trimmed.csv",
+        "label": "Curlbiceps",
+        "class_id": 2,
+        "num_windows": 21
+    },
+    {
+        "filename": "Curlbiceps_20260725_133742_trimmed.csv",
+        "label": "Curlbiceps",
+        "class_id": 2,
+        "num_windows": 32
+    },
+    {
+        "filename": "Curlbiceps_20260725_134127_trimmed.csv",
+        "label": "Curlbiceps",
+        "class_id": 2,
+        "num_windows": 24
+    },
+    {
+        "filename": "Curlbiceps_20260725_134501_trimmed.csv",
+        "label": "Curlbiceps",
+        "class_id": 2,
+        "num_windows": 25
+    },
+    {
+        "filename": "Curlbiceps_20260729_132554_trimmed.csv",
+        "label": "Curlbiceps",
+        "class_id": 2,
+        "num_windows": 39
+    },
+    {
+        "filename": "Curlbiceps_20260729_132928_trimmed.csv",
+        "label": "Curlbiceps",
+        "class_id": 2,
+        "num_windows": 45
+    },
+    {
+        "filename": "Curlbiceps_20260729_133640_trimmed.csv",
+        "label": "Curlbiceps",
+        "class_id": 2,
+        "num_windows": 38
+    },
+    {
+        "filename": "Curlbiceps_20260729_135528_trimmed.csv",
+        "label": "Curlbiceps",
+        "class_id": 2,
+        "num_windows": 46
+    },
+    {
+        "filename": "Curlbiceps_20260801_124609_trimmed.csv",
+        "label": "Curlbiceps",
+        "class_id": 2,
+        "num_windows": 44
+    },
+    {
+        "filename": "Curlbiceps_20260801_124943_trimmed.csv",
+        "label": "Curlbiceps",
+        "class_id": 2,
+        "num_windows": 41
+    },
+    {
+        "filename": "Curlbiceps_20260801_125414_trimmed.csv",
+        "label": "Curlbiceps",
+        "class_id": 2,
+        "num_windows": 47
+    },
+    {
+        "filename": "Curlbiceps_20260806_121930_trimmed.csv",
+        "label": "Curlbiceps",
+        "class_id": 2,
+        "num_windows": 40
+    },
+    {
+        "filename": "Curlbiceps_20260806_122723_trimmed.csv",
+        "label": "Curlbiceps",
+        "class_id": 2,
+        "num_windows": 67
+    },
+    {
+        "filename": "Curlbiceps_20260806_123244_trimmed.csv",
+        "label": "Curlbiceps",
+        "class_id": 2,
+        "num_windows": 58
+    },
+    {
+        "filename": "Curlbiceps_20260806_125409_trimmed.csv",
+        "label": "Curlbiceps",
+        "class_id": 2,
+        "num_windows": 23
+    },
+    {
+        "filename": "Curlbiceps_20260806_125700_trimmed.csv",
+        "label": "Curlbiceps",
+        "class_id": 2,
+        "num_windows": 33
+    },
+    {
+        "filename": "Curlbiceps_20260806_130015_trimmed.csv",
+        "label": "Curlbiceps",
+        "class_id": 2,
+        "num_windows": 38
+    },
+    {
+        "filename": "Curlbiceps_20260808_143024_trimmed.csv",
+        "label": "Curlbiceps",
+        "class_id": 2,
+        "num_windows": 45
+    },
+    {
+        "filename": "Curlbiceps_20260808_143226_trimmed.csv",
+        "label": "Curlbiceps",
+        "class_id": 2,
+        "num_windows": 41
+    },
+    {
+        "filename": "Hipthrust_20260807_205045_trimmed.csv",
+        "label": "Hipthrust",
+        "class_id": 3,
+        "num_windows": 23
+    },
+    {
+        "filename": "Hipthrust_20260807_205433_trimmed.csv",
+        "label": "Hipthrust",
+        "class_id": 3,
+        "num_windows": 20
+    },
+    {
+        "filename": "Hipthrust_20260807_205849_trimmed.csv",
+        "label": "Hipthrust",
+        "class_id": 3,
+        "num_windows": 26
+    },
+    {
+        "filename": "Inclinedbenchpress_20260725_125350_trimmed.csv",
+        "label": "Inclinedbenchpress",
+        "class_id": 4,
+        "num_windows": 30
+    },
+    {
+        "filename": "Inclinedbenchpress_20260725_125851_trimmed.csv",
+        "label": "Inclinedbenchpress",
+        "class_id": 4,
+        "num_windows": 33
+    },
+    {
+        "filename": "Inclinedbenchpress_20260725_130448_trimmed.csv",
+        "label": "Inclinedbenchpress",
+        "class_id": 4,
+        "num_windows": 35
+    },
+    {
+        "filename": "Lateralraise_20260717_113513_trimmed.csv",
+        "label": "Lateralraise",
+        "class_id": 5,
+        "num_windows": 19
+    },
+    {
+        "filename": "Lateralraise_20260717_113847_trimmed.csv",
+        "label": "Lateralraise",
+        "class_id": 5,
+        "num_windows": 20
+    },
+    {
+        "filename": "Lateralraise_20260728_194916_trimmed.csv",
+        "label": "Lateralraise",
+        "class_id": 5,
+        "num_windows": 20
+    },
+    {
+        "filename": "Lateralraise_20260728_195944_trimmed.csv",
+        "label": "Lateralraise",
+        "class_id": 5,
+        "num_windows": 29
+    },
+    {
+        "filename": "Lateralraise_20260728_200450_trimmed.csv",
+        "label": "Lateralraise",
+        "class_id": 5,
+        "num_windows": 25
+    },
+    {
+        "filename": "Lateralraise_20260804_175412_trimmed.csv",
+        "label": "Lateralraise",
+        "class_id": 5,
+        "num_windows": 31
+    },
+    {
+        "filename": "Lateralraise_20260804_180302_trimmed.csv",
+        "label": "Lateralraise",
+        "class_id": 5,
+        "num_windows": 27
+    },
+    {
+        "filename": "Lateralraise_20260804_180830_trimmed.csv",
+        "label": "Lateralraise",
+        "class_id": 5,
+        "num_windows": 32
+    },
+    {
+        "filename": "Lateralraise_20260808_141819_trimmed.csv",
+        "label": "Lateralraise",
+        "class_id": 5,
+        "num_windows": 40
+    },
+    {
+        "filename": "Lateralraise_20260808_142530_trimmed.csv",
+        "label": "Lateralraise",
+        "class_id": 5,
+        "num_windows": 34
+    },
+    {
+        "filename": "Latpulldown_20260718_153751_trimmed.csv",
+        "label": "Latpulldown",
+        "class_id": 6,
+        "num_windows": 33
+    },
+    {
+        "filename": "Latpulldown_20260718_154130_trimmed.csv",
+        "label": "Latpulldown",
+        "class_id": 6,
+        "num_windows": 29
+    },
+    {
+        "filename": "Latpulldown_20260718_154449_trimmed.csv",
+        "label": "Latpulldown",
+        "class_id": 6,
+        "num_windows": 34
+    },
+    {
+        "filename": "Latpulldown_20260722_133021_trimmed.csv",
+        "label": "Latpulldown",
+        "class_id": 6,
+        "num_windows": 34
+    },
+    {
+        "filename": "Latpulldown_20260722_133258_trimmed.csv",
+        "label": "Latpulldown",
+        "class_id": 6,
+        "num_windows": 33
+    },
+    {
+        "filename": "Latpulldown_20260722_133623_trimmed.csv",
+        "label": "Latpulldown",
+        "class_id": 6,
+        "num_windows": 30
+    },
+    {
+        "filename": "Latpulldown_20260722_134010_trimmed.csv",
+        "label": "Latpulldown",
+        "class_id": 6,
+        "num_windows": 35
+    },
+    {
+        "filename": "Latpulldown_20260725_130910_trimmed.csv",
+        "label": "Latpulldown",
+        "class_id": 6,
+        "num_windows": 35
+    },
+    {
+        "filename": "Latpulldown_20260725_131230_trimmed.csv",
+        "label": "Latpulldown",
+        "class_id": 6,
+        "num_windows": 34
+    },
+    {
+        "filename": "Latpulldown_20260725_131959_trimmed.csv",
+        "label": "Latpulldown",
+        "class_id": 6,
+        "num_windows": 28
+    },
+    {
+        "filename": "Latpulldown_20260729_124924_trimmed.csv",
+        "label": "Latpulldown",
+        "class_id": 6,
+        "num_windows": 34
+    },
+    {
+        "filename": "Latpulldown_20260729_125245_trimmed.csv",
+        "label": "Latpulldown",
+        "class_id": 6,
+        "num_windows": 31
+    },
+    {
+        "filename": "Latpulldown_20260729_125553_trimmed.csv",
+        "label": "Latpulldown",
+        "class_id": 6,
+        "num_windows": 21
+    },
+    {
+        "filename": "Latpulldown_20260729_125954_trimmed.csv",
+        "label": "Latpulldown",
+        "class_id": 6,
+        "num_windows": 23
+    },
+    {
+        "filename": "Latpulldown_20260729_130206_trimmed.csv",
+        "label": "Latpulldown",
+        "class_id": 6,
+        "num_windows": 13
+    },
+    {
+        "filename": "Latpulldown_20260806_114216_trimmed.csv",
+        "label": "Latpulldown",
+        "class_id": 6,
+        "num_windows": 37
+    },
+    {
+        "filename": "Latpulldown_20260806_115210_trimmed.csv",
+        "label": "Latpulldown",
+        "class_id": 6,
+        "num_windows": 51
+    },
+    {
+        "filename": "Latpulldown_20260806_115706_trimmed.csv",
+        "label": "Latpulldown",
+        "class_id": 6,
+        "num_windows": 47
+    },
+    {
+        "filename": "Latpulldown_20260808_140937_trimmed.csv",
+        "label": "Latpulldown",
+        "class_id": 6,
+        "num_windows": 34
+    },
+    {
+        "filename": "Latpulldown_20260808_141423_trimmed.csv",
+        "label": "Latpulldown",
+        "class_id": 6,
+        "num_windows": 43
+    },
+    {
+        "filename": "Militarypress_20260717_111445_trimmed.csv",
+        "label": "Militarypress",
+        "class_id": 7,
+        "num_windows": 30
+    },
+    {
+        "filename": "Militarypress_20260717_111918_trimmed.csv",
+        "label": "Militarypress",
+        "class_id": 7,
+        "num_windows": 24
+    },
+    {
+        "filename": "Militarypress_20260721_200220_trimmed.csv",
+        "label": "Militarypress",
+        "class_id": 7,
+        "num_windows": 26
+    },
+    {
+        "filename": "Militarypress_20260721_201548_trimmed.csv",
+        "label": "Militarypress",
+        "class_id": 7,
+        "num_windows": 16
+    },
+    {
+        "filename": "Militarypress_20260728_201622_trimmed.csv",
+        "label": "Militarypress",
+        "class_id": 7,
+        "num_windows": 29
+    },
+    {
+        "filename": "Militarypress_20260728_201923_trimmed.csv",
+        "label": "Militarypress",
+        "class_id": 7,
+        "num_windows": 32
+    },
+    {
+        "filename": "Militarypress_20260728_202217_trimmed.csv",
+        "label": "Militarypress",
+        "class_id": 7,
+        "num_windows": 32
+    },
+    {
+        "filename": "Militarypress_20260804_173824_trimmed.csv",
+        "label": "Militarypress",
+        "class_id": 7,
+        "num_windows": 26
+    },
+    {
+        "filename": "Militarypress_20260804_174318_trimmed.csv",
+        "label": "Militarypress",
+        "class_id": 7,
+        "num_windows": 24
+    },
+    {
+        "filename": "Militarypress_20260804_174800_trimmed.csv",
+        "label": "Militarypress",
+        "class_id": 7,
+        "num_windows": 30
+    },
+    {
+        "filename": "Nothing_20260717_103756_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 17
+    },
+    {
+        "filename": "Nothing_20260717_104117_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 6
+    },
+    {
+        "filename": "Nothing_20260717_104921_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 4
+    },
+    {
+        "filename": "Nothing_20260717_104921_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 2
+    },
+    {
+        "filename": "Nothing_20260717_105437_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 8
+    },
+    {
+        "filename": "Nothing_20260717_105437_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 1
+    },
+    {
+        "filename": "Nothing_20260717_110828_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 4
+    },
+    {
+        "filename": "Nothing_20260717_111445_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 10
+    },
+    {
+        "filename": "Nothing_20260717_111445_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 6
+    },
+    {
+        "filename": "Nothing_20260717_111918_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 8
+    },
+    {
+        "filename": "Nothing_20260717_111918_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 9
+    },
+    {
+        "filename": "Nothing_20260718_151903_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 4
+    },
+    {
+        "filename": "Nothing_20260718_152054_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 3
+    },
+    {
+        "filename": "Nothing_20260718_152327_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 5
+    },
+    {
+        "filename": "Nothing_20260718_152657_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 4
+    },
+    {
+        "filename": "Nothing_20260718_153009_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 2
+    },
+    {
+        "filename": "Nothing_20260718_153500_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 3
+    },
+    {
+        "filename": "Nothing_20260718_153751_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 3
+    },
+    {
+        "filename": "Nothing_20260718_153751_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 5
+    },
+    {
+        "filename": "Nothing_20260718_154130_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 3
+    },
+    {
+        "filename": "Nothing_20260718_154130_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 4
+    },
+    {
+        "filename": "Nothing_20260718_154449_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 3
+    },
+    {
+        "filename": "Nothing_20260718_154449_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 4
+    },
+    {
+        "filename": "Nothing_20260720_122808_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 11
+    },
+    {
+        "filename": "Nothing_20260720_123112_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 11
+    },
+    {
+        "filename": "Nothing_20260720_123533_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 13
+    },
+    {
+        "filename": "Nothing_20260720_124058_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 6
+    },
+    {
+        "filename": "Nothing_20260720_124058_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 25
+    },
+    {
+        "filename": "Nothing_20260720_124707_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 17
+    },
+    {
+        "filename": "Nothing_20260720_130857_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 4
+    },
+    {
+        "filename": "Nothing_20260721_192940_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 20
+    },
+    {
+        "filename": "Nothing_20260721_193336_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 19
+    },
+    {
+        "filename": "Nothing_20260721_193836_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 22
+    },
+    {
+        "filename": "Nothing_20260721_193836_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 1
+    },
+    {
+        "filename": "Nothing_20260721_194305_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 2
+    },
+    {
+        "filename": "Nothing_20260721_195212_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 3
+    },
+    {
+        "filename": "Nothing_20260721_200220_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 5
+    },
+    {
+        "filename": "Nothing_20260721_200220_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 3
+    },
+    {
+        "filename": "Nothing_20260721_200621_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 8
+    },
+    {
+        "filename": "Nothing_20260721_200621_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 2
+    },
+    {
+        "filename": "Nothing_20260721_201120_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 6
+    },
+    {
+        "filename": "Nothing_20260721_201120_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 2
+    },
+    {
+        "filename": "Nothing_20260721_201548_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 12
+    },
+    {
+        "filename": "Nothing_20260721_201548_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 35
+    },
+    {
+        "filename": "Nothing_20260721_201748_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 23
+    },
+    {
+        "filename": "Nothing_20260722_133258_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 5
+    },
+    {
+        "filename": "Nothing_20260722_133258_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 8
+    },
+    {
+        "filename": "Nothing_20260722_133623_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 4
+    },
+    {
+        "filename": "Nothing_20260722_133623_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 6
+    },
+    {
+        "filename": "Nothing_20260722_140134_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 1
+    },
+    {
+        "filename": "Nothing_20260722_140538_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 5
+    },
+    {
+        "filename": "Nothing_20260722_140538_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 1
+    },
+    {
+        "filename": "Nothing_20260722_141102_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 3
+    },
+    {
+        "filename": "Nothing_20260722_141438_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 2
+    },
+    {
+        "filename": "Nothing_20260722_141438_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 1
+    },
+    {
+        "filename": "Nothing_20260722_141805_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 2
+    },
+    {
+        "filename": "Nothing_20260724_130058_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 5
+    },
+    {
+        "filename": "Nothing_20260724_130749_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 15
+    },
+    {
+        "filename": "Nothing_20260724_131308_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 14
+    },
+    {
+        "filename": "Nothing_20260725_124926_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 15
+    },
+    {
+        "filename": "Nothing_20260725_124926_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 4
+    },
+    {
+        "filename": "Nothing_20260725_125851_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 18
+    },
+    {
+        "filename": "Nothing_20260725_125851_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 1
+    },
+    {
+        "filename": "Nothing_20260725_130448_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 34
+    },
+    {
+        "filename": "Nothing_20260725_130448_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 15
+    },
+    {
+        "filename": "Nothing_20260725_130910_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 3
+    },
+    {
+        "filename": "Nothing_20260725_130910_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 4
+    },
+    {
+        "filename": "Nothing_20260725_131636_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 7
+    },
+    {
+        "filename": "Nothing_20260725_131636_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 4
+    },
+    {
+        "filename": "Nothing_20260725_131959_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 1
+    },
+    {
+        "filename": "Nothing_20260725_132229_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 5
+    },
+    {
+        "filename": "Nothing_20260725_132535_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 6
+    },
+    {
+        "filename": "Nothing_20260725_132931_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 3
+    },
+    {
+        "filename": "Nothing_20260725_133306_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 2
+    },
+    {
+        "filename": "Nothing_20260725_134909_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 3
+    },
+    {
+        "filename": "Nothing_20260727_131737_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 14
+    },
+    {
+        "filename": "Nothing_20260727_132030_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 12
+    },
+    {
+        "filename": "Nothing_20260727_132725_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 19
+    },
+    {
+        "filename": "Nothing_20260727_132725_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 18
+    },
+    {
+        "filename": "Nothing_20260727_133224_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 16
+    },
+    {
+        "filename": "Nothing_20260727_133907_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 18
+    },
+    {
+        "filename": "Nothing_20260727_133907_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 10
+    },
+    {
+        "filename": "Nothing_20260727_134357_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 1
+    },
+    {
+        "filename": "Nothing_20260727_134922_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 4
+    },
+    {
+        "filename": "Nothing_20260727_134922_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 2
+    },
+    {
+        "filename": "Nothing_20260727_135524_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 4
+    },
+    {
+        "filename": "Nothing_20260727_140004_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 12
+    },
+    {
+        "filename": "Nothing_20260728_193647_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 9
+    },
+    {
+        "filename": "Nothing_20260728_194052_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 5
+    },
+    {
+        "filename": "Nothing_20260728_201001_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 4
+    },
+    {
+        "filename": "Nothing_20260728_201218_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 2
+    },
+    {
+        "filename": "Nothing_20260729_125553_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 1
+    },
+    {
+        "filename": "Nothing_20260729_125553_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 13
+    },
+    {
+        "filename": "Nothing_20260729_125954_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 9
+    },
+    {
+        "filename": "Nothing_20260729_130206_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 16
+    },
+    {
+        "filename": "Nothing_20260729_132928_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 2
+    },
+    {
+        "filename": "Nothing_20260729_133640_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 5
+    },
+    {
+        "filename": "Nothing_20260729_134530_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 2
+    },
+    {
+        "filename": "Nothing_20260729_135528_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 3
+    },
+    {
+        "filename": "Nothing_20260801_114610_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 7
+    },
+    {
+        "filename": "Nothing_20260801_115640_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 12
+    },
+    {
+        "filename": "Nothing_20260801_120258_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 8
+    },
+    {
+        "filename": "Nothing_20260801_120258_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 3
+    },
+    {
+        "filename": "Nothing_20260801_120909_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 4
+    },
+    {
+        "filename": "Nothing_20260801_121326_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 3
+    },
+    {
+        "filename": "Nothing_20260801_121808_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 3
+    },
+    {
+        "filename": "Nothing_20260801_125414_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 1
+    },
+    {
+        "filename": "Nothing_20260804_163653_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 2
+    },
+    {
+        "filename": "Nothing_20260804_164022_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 1
+    },
+    {
+        "filename": "Nothing_20260804_164202_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 49
+    },
+    {
+        "filename": "Nothing_20260804_164332_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 12
+    },
+    {
+        "filename": "Nothing_20260804_164332_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 1
+    },
+    {
+        "filename": "Nothing_20260804_164822_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 14
+    },
+    {
+        "filename": "Nothing_20260804_164822_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 1
+    },
+    {
+        "filename": "Nothing_20260804_181448_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 3
+    },
+    {
+        "filename": "Nothing_20260806_112912_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 1
+    },
+    {
+        "filename": "Nothing_20260806_121930_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 1
+    },
+    {
+        "filename": "Nothing_20260806_122330_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 2
+    },
+    {
+        "filename": "Nothing_20260807_205433_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 8
+    },
+    {
+        "filename": "Nothing_20260808_131848_1_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 12
+    },
+    {
+        "filename": "Nothing_20260808_140937_2_trimmed.csv",
+        "label": "Nothing",
+        "class_id": 8,
+        "num_windows": 7
+    },
+    {
+        "filename": "Onearmdumbellrow_20260722_140134_trimmed.csv",
+        "label": "Onearmdumbellrow",
+        "class_id": 9,
+        "num_windows": 22
+    },
+    {
+        "filename": "Onearmdumbellrow_20260722_141102_trimmed.csv",
+        "label": "Onearmdumbellrow",
+        "class_id": 9,
+        "num_windows": 27
+    },
+    {
+        "filename": "Overheadtricepsextension_20260728_200727_trimmed.csv",
+        "label": "Overheadtricepsextension",
+        "class_id": 10,
+        "num_windows": 34
+    },
+    {
+        "filename": "Overheadtricepsextension_20260728_201001_trimmed.csv",
+        "label": "Overheadtricepsextension",
+        "class_id": 10,
+        "num_windows": 18
+    },
+    {
+        "filename": "Overheadtricepsextension_20260728_201218_trimmed.csv",
+        "label": "Overheadtricepsextension",
+        "class_id": 10,
+        "num_windows": 25
+    },
+    {
+        "filename": "Overheadtricepsextension_20260808_142925_trimmed.csv",
+        "label": "Overheadtricepsextension",
+        "class_id": 10,
+        "num_windows": 40
+    },
+    {
+        "filename": "Overheadtricepsextension_20260808_143143_trimmed.csv",
+        "label": "Overheadtricepsextension",
+        "class_id": 10,
+        "num_windows": 31
+    },
+    {
+        "filename": "Overheadtricepsextension_20260808_143508_trimmed.csv",
+        "label": "Overheadtricepsextension",
+        "class_id": 10,
+        "num_windows": 31
+    },
+    {
+        "filename": "Pecfly_20260717_110002_trimmed.csv",
+        "label": "Pecfly",
+        "class_id": 11,
+        "num_windows": 23
+    },
+    {
+        "filename": "Pecfly_20260717_110250_trimmed.csv",
+        "label": "Pecfly",
+        "class_id": 11,
+        "num_windows": 24
+    },
+    {
+        "filename": "Pecfly_20260717_110828_trimmed.csv",
+        "label": "Pecfly",
+        "class_id": 11,
+        "num_windows": 22
+    },
+    {
+        "filename": "Pecfly_20260721_194732_trimmed.csv",
+        "label": "Pecfly",
+        "class_id": 11,
+        "num_windows": 19
+    },
+    {
+        "filename": "Pecfly_20260721_194928_trimmed.csv",
+        "label": "Pecfly",
+        "class_id": 11,
+        "num_windows": 24
+    },
+    {
+        "filename": "Pecfly_20260721_195212_trimmed.csv",
+        "label": "Pecfly",
+        "class_id": 11,
+        "num_windows": 30
+    },
+    {
+        "filename": "Pecfly_20260721_195551_trimmed.csv",
+        "label": "Pecfly",
+        "class_id": 11,
+        "num_windows": 27
+    },
+    {
+        "filename": "Pecfly_20260728_193046_trimmed.csv",
+        "label": "Pecfly",
+        "class_id": 11,
+        "num_windows": 33
+    },
+    {
+        "filename": "Pecfly_20260728_193647_trimmed.csv",
+        "label": "Pecfly",
+        "class_id": 11,
+        "num_windows": 39
+    },
+    {
+        "filename": "Pecfly_20260728_194052_trimmed.csv",
+        "label": "Pecfly",
+        "class_id": 11,
+        "num_windows": 31
+    },
+    {
+        "filename": "Pecfly_20260801_120909_trimmed.csv",
+        "label": "Pecfly",
+        "class_id": 11,
+        "num_windows": 34
+    },
+    {
+        "filename": "Pecfly_20260801_121326_trimmed.csv",
+        "label": "Pecfly",
+        "class_id": 11,
+        "num_windows": 38
+    },
+    {
+        "filename": "Pecfly_20260801_121808_trimmed.csv",
+        "label": "Pecfly",
+        "class_id": 11,
+        "num_windows": 34
+    },
+    {
+        "filename": "Pecfly_20260804_171202_trimmed.csv",
+        "label": "Pecfly",
+        "class_id": 11,
+        "num_windows": 25
+    },
+    {
+        "filename": "Pecfly_20260804_171448_trimmed.csv",
+        "label": "Pecfly",
+        "class_id": 11,
+        "num_windows": 40
+    },
+    {
+        "filename": "Pecfly_20260804_172717_trimmed.csv",
+        "label": "Pecfly",
+        "class_id": 11,
+        "num_windows": 27
+    },
+    {
+        "filename": "RDL_20260720_130857_trimmed.csv",
+        "label": "RDL",
+        "class_id": 12,
+        "num_windows": 34
+    },
+    {
+        "filename": "RDL_20260727_134922_trimmed.csv",
+        "label": "RDL",
+        "class_id": 12,
+        "num_windows": 24
+    },
+    {
+        "filename": "RDL_20260727_135524_trimmed.csv",
+        "label": "RDL",
+        "class_id": 12,
+        "num_windows": 26
+    },
+    {
+        "filename": "RDL_20260727_140004_trimmed.csv",
+        "label": "RDL",
+        "class_id": 12,
+        "num_windows": 45
+    },
+    {
+        "filename": "Reardelt_20260729_131051_trimmed.csv",
+        "label": "Reardelt",
+        "class_id": 13,
+        "num_windows": 34
+    },
+    {
+        "filename": "Reardelt_20260729_131536_trimmed.csv",
+        "label": "Reardelt",
+        "class_id": 13,
+        "num_windows": 27
+    },
+    {
+        "filename": "Reardelt_20260729_132219_trimmed.csv",
+        "label": "Reardelt",
+        "class_id": 13,
+        "num_windows": 35
+    },
+    {
+        "filename": "Reardelt_20260801_121011_trimmed.csv",
+        "label": "Reardelt",
+        "class_id": 13,
+        "num_windows": 26
+    },
+    {
+        "filename": "Reardelt_20260801_121435_trimmed.csv",
+        "label": "Reardelt",
+        "class_id": 13,
+        "num_windows": 29
+    },
+    {
+        "filename": "Reardelt_20260801_121913_trimmed.csv",
+        "label": "Reardelt",
+        "class_id": 13,
+        "num_windows": 34
+    },
+    {
+        "filename": "Reardelt_20260801_122612_trimmed.csv",
+        "label": "Reardelt",
+        "class_id": 13,
+        "num_windows": 47
+    },
+    {
+        "filename": "Reardelt_20260806_120114_trimmed.csv",
+        "label": "Reardelt",
+        "class_id": 13,
+        "num_windows": 32
+    },
+    {
+        "filename": "Reardelt_20260806_120451_trimmed.csv",
+        "label": "Reardelt",
+        "class_id": 13,
+        "num_windows": 34
+    },
+    {
+        "filename": "Reardelt_20260806_121342_trimmed.csv",
+        "label": "Reardelt",
+        "class_id": 13,
+        "num_windows": 45
+    },
+    {
+        "filename": "Squat_20260720_123112_trimmed.csv",
+        "label": "Squat",
+        "class_id": 14,
+        "num_windows": 26
+    },
+    {
+        "filename": "Squat_20260720_123533_trimmed.csv",
+        "label": "Squat",
+        "class_id": 14,
+        "num_windows": 41
+    },
+    {
+        "filename": "Squat_20260720_124058_trimmed.csv",
+        "label": "Squat",
+        "class_id": 14,
+        "num_windows": 48
+    },
+    {
+        "filename": "Squat_20260720_124707_trimmed.csv",
+        "label": "Squat",
+        "class_id": 14,
+        "num_windows": 45
+    },
+    {
+        "filename": "Squat_20260724_130058_trimmed.csv",
+        "label": "Squat",
+        "class_id": 14,
+        "num_windows": 28
+    },
+    {
+        "filename": "Squat_20260724_130329_trimmed.csv",
+        "label": "Squat",
+        "class_id": 14,
+        "num_windows": 23
+    },
+    {
+        "filename": "Squat_20260724_130749_trimmed.csv",
+        "label": "Squat",
+        "class_id": 14,
+        "num_windows": 33
+    },
+    {
+        "filename": "Squat_20260724_131308_trimmed.csv",
+        "label": "Squat",
+        "class_id": 14,
+        "num_windows": 44
+    },
+    {
+        "filename": "Squat_20260727_132030_trimmed.csv",
+        "label": "Squat",
+        "class_id": 14,
+        "num_windows": 34
+    },
+    {
+        "filename": "Squat_20260727_133224_trimmed.csv",
+        "label": "Squat",
+        "class_id": 14,
+        "num_windows": 47
+    },
+    {
+        "filename": "Squat_20260727_133907_trimmed.csv",
+        "label": "Squat",
+        "class_id": 14,
+        "num_windows": 51
+    },
+    {
+        "filename": "Underhandtricepsextension_20260728_195210_trimmed.csv",
+        "label": "Underhandtricepsextension",
+        "class_id": 15,
+        "num_windows": 25
+    },
+    {
+        "filename": "Underhandtricepsextension_20260728_195714_trimmed.csv",
+        "label": "Underhandtricepsextension",
+        "class_id": 15,
+        "num_windows": 26
+    },
+    {
+        "filename": "Underhandtricepsextension_20260728_200217_trimmed.csv",
+        "label": "Underhandtricepsextension",
+        "class_id": 15,
+        "num_windows": 30
+    },
+    {
+        "filename": "Underhandtricepsextension_20260804_175326_trimmed.csv",
+        "label": "Underhandtricepsextension",
+        "class_id": 15,
+        "num_windows": 29
+    },
+    {
+        "filename": "Underhandtricepsextension_20260804_175637_trimmed.csv",
+        "label": "Underhandtricepsextension",
+        "class_id": 15,
+        "num_windows": 29
+    },
+    {
+        "filename": "Underhandtricepsextension_20260804_180551_trimmed.csv",
+        "label": "Underhandtricepsextension",
+        "class_id": 15,
+        "num_windows": 26
+    }
+]
