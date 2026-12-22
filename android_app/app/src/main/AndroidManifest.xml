@@ -5,6 +5,10 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.BODY_SENSORS" />
     <uses-permission android:name="android.permission.HIGH_SAMPLING_RATE_SENSORS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_HEALTH" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:allowBackup="true"
@@ -27,6 +31,12 @@
         <activity android:name="com.example.trackwatch.presentation.EnregistrementActivity" android:exported="false" />
         <activity android:name="com.example.trackwatch.presentation.ProcessingActivity" android:exported="false" />
         <activity android:name="com.example.trackwatch.presentation.WeightPickerActivity" android:exported="false" />
+        <activity android:name="com.example.trackwatch.presentation.continuous.ContinuousModeActivity" android:exported="false" />
+
+        <service
+            android:name="com.example.trackwatch.presentation.continuous.ContinuousSessionService"
+            android:exported="false"
+            android:foregroundServiceType="health" />
 
     </application>
 </manifest>

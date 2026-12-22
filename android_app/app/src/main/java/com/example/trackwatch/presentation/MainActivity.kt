@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.widget.Button
 import android.widget.LinearLayout
 import androidx.activity.ComponentActivity
+import com.example.trackwatch.presentation.continuous.ContinuousModeActivity
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -16,9 +17,11 @@ class MainActivity : ComponentActivity() {
         }
 
         val btnSmart = Button(this).apply { text = "MODE SMART (IA)" }
+        val btnContinu = Button(this).apply { text = "MODE CONTINU" }
         val btnLocal = Button(this).apply { text = "MODE BRUT (LOCAL)" }
 
         layout.addView(btnSmart)
+        layout.addView(btnContinu)
         layout.addView(btnLocal)
         setContentView(layout)
 
@@ -28,6 +31,11 @@ class MainActivity : ComponentActivity() {
             intent.putExtra("MODE", "SMART")
             intent.putExtra("EXERCICE", "Auto")
             startActivity(intent)
+        }
+
+        btnContinu.setOnClickListener {
+            // Mode CONTINU : détection automatique des séries sur séance complète
+            startActivity(Intent(this, ContinuousModeActivity::class.java))
         }
 
         btnLocal.setOnClickListener {
