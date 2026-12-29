@@ -8,6 +8,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_HEALTH" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
@@ -32,6 +33,11 @@
         <activity android:name="com.example.trackwatch.presentation.ProcessingActivity" android:exported="false" />
         <activity android:name="com.example.trackwatch.presentation.WeightPickerActivity" android:exported="false" />
         <activity android:name="com.example.trackwatch.presentation.continuous.ContinuousModeActivity" android:exported="false" />
+        <activity
+            android:name="com.example.trackwatch.presentation.continuous.ContinuousConfirmActivity"
+            android:exported="false"
+            android:showWhenLocked="true"
+            android:turnScreenOn="true" />
 
         <service
             android:name="com.example.trackwatch.presentation.continuous.ContinuousSessionService"

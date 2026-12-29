@@ -1,8 +1,10 @@
+import hmac
 import os
 import json
 import uvicorn
-from fastapi import FastAPI, UploadFile, File, BackgroundTasks, HTTPException, Depends, Request
-from fastapi.responses import JSONResponse
+from fastapi import FastAPI, UploadFile, File, BackgroundTasks, HTTPException, Depends, Request, Header
+from fastapi.responses import JSONResponse, FileResponse
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 
@@ -24,6 +26,23 @@ else:
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="TrackWatch API")
+
+# Protection optionnelle par clé API (obligatoire si exposé sur Internet via ngrok / Cloudflare)
+API_KEY = os.getenv("TRACKWATCH_API_KEY", "").strip()
+if not API_KEY:
+    print("[SECURITE] TRACKWATCH_API_KEY non définie : uploads ouverts (usage local uniquement).")
+
+
+def verify_api_key(x_api_key: str = Header(default="")):
+    """Vérifie le header X-API-Key si TRACKWATCH_API_KEY est configurée."""
+    if API_KEY and not hmac.compare_digest(x_api_key, API_KEY):
+        raise HTTPException(status_code=401, detail="Clé API invalide")
+
+
+@app.get("/api/health")
+def health_check():
+    """Endpoint léger pour vérifier que le tunnel (ngrok / Cloudflare) atteint bien le PC."""
+    return {"status": "ok"}
 
 # Autorise les requêtes cross-origin depuis le frontend (à restreindre en production)
 app.add_middleware(
@@ -64,10 +83,10 @@ def _run_continuous_background(file_path: str):
     except Exception as e:
         print(f"[CONTINU] Erreur lors du traitement de {file_path} : {e}")
 
-@app.post("/api/upload/training")
+@app.post("/api/upload/training", dependencies=[Depends(verify_api_key)])
 async def upload_training(background_tasks: BackgroundTasks, request: Request, file: UploadFile = File(None)):
     """Reçoit un CSV (multipart ou body brut) et déclenche le pipeline ZPUT en arrière-plan."""
-    nom_fichier = request.headers.get("File-Name", "upload_inconnu.csv")
+    nom_fichier = os.path.basename(request.headers.get("File-Name", "upload_inconnu.csv"))
 
     file_path = os.path.join(UPLOAD_DIR, nom_fichier)
 
@@ -85,10 +104,10 @@ async def upload_training(background_tasks: BackgroundTasks, request: Request, f
 
     return {"status": "success", "message": "Fichier d'entraînement sauvegardé. ZPUT lancé."}
 
-@app.post("/api/upload/analyze")
+@app.post("/api/upload/analyze", dependencies=[Depends(verify_api_key)])
 async def upload_analyze(request: Request):
     """Reçoit un CSV issu du mode Smart de la montre."""
-    nom_fichier = request.headers.get("File-Name", "upload_inconnu.csv")
+    nom_fichier = os.path.basename(request.headers.get("File-Name", "upload_inconnu.csv"))
     donnees = await request.body()
 
     chemin = os.path.join(DOSSIER_ANALYZE, nom_fichier)
@@ -99,7 +118,7 @@ async def upload_analyze(request: Request):
     return {"status": "success", "message": "Fichier reçu pour analyse."}
 
 
-@app.post("/api/upload/continuous")
+@app.post("/api/upload/continuous", dependencies=[Depends(verify_api_key)])
 async def upload_continuous(background_tasks: BackgroundTasks, request: Request, file: UploadFile = File(None)):
     """Reçoit un CSV issu du mode continu (Acc/Gyr/HR) et lance continuous_zupt en arrière-plan."""
     nom_fichier = os.path.basename(request.headers.get("File-Name", "continuous_inconnu.csv"))
@@ -129,6 +148,7 @@ def list_continuous_sessions():
             "filename": data.get("filename"),
             "processedAt": data.get("processed_at"),
             "exercise": data.get("exercise"),
+            "weightKg": data.get("weight_kg"),
             "primarySensor": data.get("primary_sensor"),
             "summary": data.get("summary"),
             "heartRate": data.get("heart_rate"),
@@ -191,6 +211,34 @@ def get_chart_data(json_filename: str):
     with open(json_path, "r") as f:
         data = json.load(f)
     return data
+
+
+# --- Service de la WebApp React buildée (frontend/dist) sur le même domaine ---
+REPO_ROOT = os.path.dirname(os.path.dirname(BASE_DIR))
+FRONTEND_DIST_DIR = os.path.join(REPO_ROOT, "frontend", "dist")
+FRONTEND_ASSETS_DIR = os.path.join(FRONTEND_DIST_DIR, "assets")
+
+if os.path.isdir(FRONTEND_ASSETS_DIR):
+    app.mount("/assets", StaticFiles(directory=FRONTEND_ASSETS_DIR), name="frontend-assets")
+
+
+@app.get("/{full_path:path}", include_in_schema=False)
+def serve_spa(full_path: str):
+    """Sert la WebApp React (5 rubriques) sur / et toutes les routes SPA hors /api."""
+    if full_path.startswith("api/") or full_path == "api":
+        raise HTTPException(status_code=404, detail="Endpoint API introuvable")
+
+    index_path = os.path.join(FRONTEND_DIST_DIR, "index.html")
+    if not os.path.exists(index_path):
+        raise HTTPException(
+            status_code=503,
+            detail="Frontend non buildé. Lancez 'npm run build' dans frontend/.",
+        )
+
+    candidate = os.path.join(FRONTEND_DIST_DIR, full_path)
+    if full_path and os.path.isfile(candidate):
+        return FileResponse(candidate)
+    return FileResponse(index_path)
 
 
 if __name__ == "__main__":

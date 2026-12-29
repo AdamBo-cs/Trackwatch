@@ -1,8 +1,12 @@
 import os
+from pathlib import Path
 from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
 
+# Charge server/.env en priorité, puis un éventuel .env à la racine du dépôt
+_SERVER_ENV = Path(__file__).resolve().parents[2] / ".env"
+load_dotenv(_SERVER_ENV)
 load_dotenv()
 
 # Utilise DATABASE_URL (PostgreSQL) si défini, sinon bascule sur SQLite local

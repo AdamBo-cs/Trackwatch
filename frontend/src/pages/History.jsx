@@ -3,25 +3,24 @@ import FocusDashboard from '../components/history/FocusDashboard';
 
 export default function History() {
   return (
-    <div className="p-4 md:p-8 max-w-7xl mx-auto">
-      
-      <div className="mb-8">
-        <h1 className="text-3xl font-black text-gray-900 dark:text-white tracking-tight">Historique & Analyse</h1>
-        <p className="text-gray-500 dark:text-gray-400 mt-2 text-lg">
-          Explorez vos séances passées. Cliquez sur une série pour activer le <span className="font-semibold text-indigo-500">Focus State</span>.
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="mb-6">
+        <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#D4AF6A]">
+          Journal d'entraînement
         </p>
+        <h1 className="text-2xl font-semibold tracking-tight text-[#F1F3F7] mt-1">
+          History
+        </h1>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        {/* Liste des séances et séries */}
-        <div className="lg:col-span-5 flex flex-col h-[calc(100vh-200px)] overflow-hidden">
-          <div className="overflow-y-auto pr-2 pb-8 custom-scrollbar">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="lg:col-span-4 flex flex-col lg:max-h-[calc(100vh-140px)] overflow-hidden">
+          <div className="overflow-y-auto pr-1 pb-6">
             <HistoryList />
           </div>
         </div>
 
-        {/* Panneau d'analyse de la série sélectionnée */}
-        <div className="lg:col-span-7 sticky top-8">
+        <div className="lg:col-span-8 lg:sticky lg:top-20">
           <FocusDashboard />
         </div>
       </div>

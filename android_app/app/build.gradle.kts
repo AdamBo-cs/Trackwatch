@@ -60,4 +60,5 @@ dependencies {
     debugImplementation(libs.ui.test.manifest)
     implementation("org.tensorflow:tensorflow-lite:2.14.0")
     implementation("org.tensorflow:tensorflow-lite-support:0.4.4")
+    implementation("androidx.work:work-runtime-ktx:2.9.1")
 }

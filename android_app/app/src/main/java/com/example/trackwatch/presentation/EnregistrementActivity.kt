@@ -16,6 +16,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import java.io.File
 import java.io.FileWriter
+import com.example.trackwatch.presentation.sync.SyncScheduler
 import android.graphics.Color
 import android.graphics.Typeface
 import android.view.ViewGroup
@@ -166,6 +167,7 @@ class EnregistrementActivity : ComponentActivity(), SensorEventListener {
             try {
                 fileWriter?.flush()
                 fileWriter?.close()
+                SyncScheduler.enqueue(this)
             } catch (e: Exception) { e.printStackTrace() }
             val intent = Intent(this, MainActivity::class.java)
             intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP

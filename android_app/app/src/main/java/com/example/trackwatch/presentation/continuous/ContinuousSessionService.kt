@@ -10,12 +10,19 @@ import android.hardware.Sensor
 import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
+import android.media.AudioManager
+import android.media.ToneGenerator
 import android.os.Build
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
 import android.os.PowerManager
+import android.os.VibrationEffect
+import android.os.Vibrator
+import android.os.VibratorManager
 import androidx.core.app.NotificationCompat
+import com.example.trackwatch.presentation.ExercisePresets
+import com.example.trackwatch.presentation.sync.SyncScheduler
 import java.io.BufferedWriter
 import java.io.File
 import java.io.FileWriter
@@ -78,6 +85,13 @@ class ContinuousSessionService : Service(), SensorEventListener {
             val dir = File(context.filesDir, SUBDIR_NAME)
             if (!dir.exists()) dir.mkdirs()
             return dir
+        }
+
+        fun markPendingConfirmed(exerciseName: String) {
+            uiState = uiState.copy(
+                setsSaved = uiState.setsSaved + 1,
+                lastExercise = exerciseName
+            )
         }
     }
 
@@ -175,6 +189,7 @@ class ContinuousSessionService : Service(), SensorEventListener {
         if (captureState == CaptureState.RECORDING) {
             cloreSerie(System.currentTimeMillis())
         }
+        finaliserPendingsOrphelins()
 
         wakeLock?.let { if (it.isHeld) it.release() }
         wakeLock = null
@@ -300,6 +315,8 @@ class ContinuousSessionService : Service(), SensorEventListener {
     }
 
     private fun demarrerSerie(nowMs: Long) {
+        // Finalise automatiquement toute ancienne série .pending non validée avant d'en démarrer une nouvelle
+        finaliserPendingsOrphelins()
         captureState = CaptureState.RECORDING
         setStartMs = nowMs
         lastActiveMs = nowMs
@@ -359,13 +376,13 @@ class ContinuousSessionService : Service(), SensorEventListener {
                 if (isValid) {
                     val sdf = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault())
                     val dateStr = sdf.format(Date(setStartMs))
-                    val finalFile = File(getOutputDir(this), "CONTINUOUS_${predictedExo.uppercase()}_$dateStr.csv")
-                    tempFile.renameTo(finalFile)
+                    val pendingFile = File(getOutputDir(this), "PENDING_${predictedExo.uppercase()}_$dateStr.pending")
+                    tempFile.renameTo(pendingFile)
                     uiState = uiState.copy(
                         stateLabel = "IDLE",
-                        setsSaved = uiState.setsSaved + 1,
                         lastExercise = predictedExo
                     )
+                    alerterEtOuvrirValidation(pendingFile, predictedExo, dateStr)
                 } else {
                     tempFile.delete()
                     uiState = uiState.copy(stateLabel = "IDLE")
@@ -374,6 +391,60 @@ class ContinuousSessionService : Service(), SensorEventListener {
         }
 
         updateNotification("Session continue active (${uiState.setsSaved} séries)")
+    }
+
+    private fun alerterEtOuvrirValidation(pendingFile: File, predictedExo: String, dateStr: String) {
+        // Double vibration + bip court sur la montre
+        try {
+            val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                (getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as VibratorManager).defaultVibrator
+            } else {
+                @Suppress("DEPRECATION")
+                getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+            }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                vibrator.vibrate(VibrationEffect.createWaveform(longArrayOf(0, 140, 90, 180), -1))
+            } else {
+                @Suppress("DEPRECATION")
+                vibrator.vibrate(250)
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+
+        try {
+            val tone = ToneGenerator(AudioManager.STREAM_NOTIFICATION, 85)
+            tone.startTone(ToneGenerator.TONE_PROP_BEEP2, 220)
+            Handler(Looper.getMainLooper()).postDelayed({ tone.release() }, 350L)
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+
+        // Ouvre l'écran de validation rapide (exercice + poids)
+        val confirmIntent = Intent(this, ContinuousConfirmActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP
+            putExtra(ContinuousConfirmActivity.EXTRA_PENDING_PATH, pendingFile.absolutePath)
+            putExtra(ContinuousConfirmActivity.EXTRA_PREDICTED_EXO, predictedExo)
+            putExtra(ContinuousConfirmActivity.EXTRA_DATE_STR, dateStr)
+        }
+        startActivity(confirmIntent)
+    }
+
+    private fun finaliserPendingsOrphelins() {
+        val dir = getOutputDir(this)
+        val pendings = dir.listFiles { _, name -> name.endsWith(".pending") } ?: return
+        if (pendings.isEmpty()) return
+        for (p in pendings) {
+            // Format : PENDING_<EXO>_<YYYYMMDD>_<HHMMSS>.pending
+            val base = p.name.removePrefix("PENDING_").removeSuffix(".pending")
+            val exo = base.substringBefore("_")
+            val datePart = base.substringAfter("_", "")
+            val poids = ExercisePresets.getLastOrDefaultWeight(this, exo)
+            val finalFile = File(dir, "CONTINUOUS_${exo.uppercase()}_${datePart}_${poids}KG.csv")
+            p.renameTo(finalFile)
+            markPendingConfirmed(exo)
+        }
+        SyncScheduler.enqueue(this)
     }
 
     private fun choisirExerciceFinal(): String {

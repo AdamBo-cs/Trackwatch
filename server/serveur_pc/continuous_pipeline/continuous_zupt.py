@@ -50,10 +50,14 @@ from .continuous_config import (
     SEUIL_SCORE_IMMOBILE,
     SEUIL_VAR_ACC,
     SNAPPING_WINDOW_SEC,
+    SEUIL_DIFF_ANGLE_ANCRE_DEG,
+    PASSE1_ADAPT_AMP_RATIO,
     TRIM_ADAPTIVE_RATIO,
     TRIM_SMOOTH_WIN_SEC,
+    extraire_poids_kg,
     resoudre_exercice,
 )
+from .nn_trimmer import trimming_nn
 
 
 def _butter_lowpass(signal: np.ndarray, fc: float, fs: float, order: int = 4) -> np.ndarray:
@@ -306,6 +310,66 @@ def detecter_tops_bottoms_amplitude(amplitude: np.ndarray, seuil_amp: float):
     return tops, bottoms
 
 
+def detecter_tops_bottoms_adaptatif(amplitude: np.ndarray, seuil_amp_min: float):
+    """Détection en 2 temps : estime l'amplitude typique de Passe 1 puis relance avec un seuil adaptatif."""
+    tops_0, bots_0 = detecter_tops_bottoms_amplitude(amplitude, seuil_amp_min)
+    tops_0 = [i for i in tops_0 if 0 < i < len(amplitude) - 1]
+    bots_0 = [i for i in bots_0 if 0 < i < len(amplitude) - 1]
+
+    evs_0 = sorted([(i, "TOP") for i in tops_0] + [(i, "BOTTOM") for i in bots_0], key=lambda x: x[0])
+    excursions = [
+        abs(float(amplitude[evs_0[k + 1][0]] - amplitude[evs_0[k][0]]))
+        for k in range(len(evs_0) - 1)
+        if evs_0[k][1] != evs_0[k + 1][1]
+    ]
+
+    seuil_adapt = seuil_amp_min
+    if len(excursions) >= 4:
+        ref_amp = float(np.percentile(excursions, 65))
+        seuil_adapt = max(seuil_amp_min, PASSE1_ADAPT_AMP_RATIO * ref_amp)
+
+    if seuil_adapt > seuil_amp_min * 1.05:
+        tops, bots = detecter_tops_bottoms_amplitude(amplitude, seuil_adapt)
+        tops = [i for i in tops if 0 < i < len(amplitude) - 1]
+        bots = [i for i in bots if 0 < i < len(amplitude) - 1]
+        return tops, bots, seuil_adapt
+
+    return tops_0, bots_0, seuil_amp_min
+
+
+def _angle_deg(a: np.ndarray, b: np.ndarray) -> float:
+    na, nb = np.linalg.norm(a), np.linalg.norm(b)
+    if na == 0 or nb == 0:
+        return 0.0
+    return float(np.degrees(np.arccos(np.clip(np.dot(a, b) / (na * nb), -1.0, 1.0))))
+
+
+def choisir_type_ancre(tops, bottoms, acc_xyz: np.ndarray, score: np.ndarray) -> str:
+    """Choisit TOP ou BOTTOM comme borne de rep : celui dont l'orientation du poignet
+    (vecteur gravité) correspond à l'orientation au début de la série.
+    Repli sur l'extremum le plus immobile si l'orientation ne discrimine pas (squat, bench)."""
+    if not tops or not bottoms:
+        return "TOP" if tops else "BOTTOM"
+
+    n0 = max(1, int(round(0.3 * FREQUENCE_CIBLE)))
+    g_depart = np.mean(acc_xyz[:n0], axis=0)
+    demi = 5
+
+    def angle_median(indices):
+        return float(np.median([
+            _angle_deg(g_depart, np.mean(acc_xyz[max(0, i - demi) : i + demi + 1], axis=0))
+            for i in indices
+        ]))
+
+    a_top, a_bot = angle_median(tops), angle_median(bottoms)
+    if abs(a_top - a_bot) > SEUIL_DIFF_ANGLE_ANCRE_DEG:
+        return "TOP" if a_top < a_bot else "BOTTOM"
+
+    score_tops = float(np.median(score[tops]))
+    score_bots = float(np.median(score[bottoms]))
+    return "TOP" if score_tops <= score_bots else "BOTTOM"
+
+
 def recaler_sur_minimum_mouvement(indices, score: np.ndarray):
     """Recale chaque borne TOP/BOTTOM sur argmin(score_mouvement) dans ±SNAPPING_WINDOW_SEC."""
     rayon = max(1, int(round(SNAPPING_WINDOW_SEC * FREQUENCE_CIBLE)))
@@ -358,17 +422,30 @@ def integrer_passe2_rep(seg_pc1: np.ndarray, dt: float, capteur: str):
     return v_propre, p_propre
 
 
-def process_continuous_file(file_path: str, output_json_dir: str = None, exercice_force: str = None) -> dict:
+def process_continuous_file(file_path: str, output_json_dir: str = None, exercice_force: str = None,
+                            skip_trim: bool = False) -> dict:
     """Traite un fichier CSV issu du mode continu et renvoie le rapport complet."""
     nom_fichier = os.path.basename(file_path)
     exercice = exercice_force or resoudre_exercice(nom_fichier)
+    poids_kg = extraire_poids_kg(nom_fichier)
     params = PARAMETRES_CONTINU.get(exercice, PARAMETRES_CONTINU["Defaut"])
     capteur = params["capteur"]
     dt = 1.0 / FREQUENCE_CIBLE
 
     df_50, stats_hr = charger_et_pretraiter(file_path)
     score_brut = calculer_score_mouvement(df_50, params["poids_acc"], params["poids_gyr"])
-    df_trim, score_trim, idx_trim_debut, idx_trim_fin, seuil_trim_utilise = trimming_grossier(df_50, score_brut)
+    if skip_trim:
+        df_trim, score_trim = df_50.copy().reset_index(drop=True), score_brut.copy()
+        idx_trim_debut, idx_trim_fin, seuil_trim_utilise = 0, len(df_50) - 1, 0.0
+        trim_method = "manual_pretrimmed"
+    else:
+        nn_res = trimming_nn(df_50, score_brut)
+        if nn_res is not None:
+            df_trim, score_trim, idx_trim_debut, idx_trim_fin, seuil_trim_utilise = nn_res
+            trim_method = "nn_cnn1d"
+        else:
+            df_trim, score_trim, idx_trim_debut, idx_trim_fin, seuil_trim_utilise = trimming_grossier(df_50, score_brut)
+            trim_method = "heuristic"
     df_acp = appliquer_acp(df_trim, score_trim)
 
     pc1 = df_acp[f"{capteur}_PC1"].values
@@ -377,26 +454,16 @@ def process_continuous_file(file_path: str, output_json_dir: str = None, exercic
     acc_xyz = df_acp[["Acc_X", "Acc_Y", "Acc_Z"]].values
     t = df_acp["Temps_s"].values
 
-    # Passe 1 sans ancres de pics
+    # Passe 1 sans ancres de pics + hystérésis adaptative (ignore les micro-blocages en milieu de rep)
     v_p1, p_p1 = passe1_decouverte_sans_ancres(pc1, dt, capteur=capteur)
-    tops_raw, bottoms_raw = detecter_tops_bottoms_amplitude(p_p1, params["seuil_amp"])
-
-    # Écarte les bornes artificielles collées aux extrémités du tableau
-    tops_raw = [i for i in tops_raw if 0 < i < len(p_p1) - 1]
-    bottoms_raw = [i for i in bottoms_raw if 0 < i < len(p_p1) - 1]
+    tops_raw, bottoms_raw, seuil_amp_utilise = detecter_tops_bottoms_adaptatif(p_p1, params["seuil_amp"])
 
     # Recalage fin sur argmin(score_mouvement)
     tops = recaler_sur_minimum_mouvement(tops_raw, score_trim)
     bottoms = recaler_sur_minimum_mouvement(bottoms_raw, score_trim)
 
-    # Choisit comme ancres de début/fin l'extremum le plus immobile en moyenne
-    # (immunise contre un retournement de signe éventuel de PC1 par l'ACP)
-    if tops and bottoms:
-        score_tops = float(np.median([score_trim[i] for i in tops]))
-        score_bots = float(np.median([score_trim[i] for i in bottoms]))
-        anchor_type = "TOP" if score_tops <= score_bots else "BOTTOM"
-    else:
-        anchor_type = "TOP"
+    # Ancre = extremum dont l'orientation du poignet correspond au début de série
+    anchor_type = choisir_type_ancre(tops, bottoms, acc_xyz, score_trim)
 
     events = sorted([(i, "TOP") for i in tops] + [(i, "BOTTOM") for i in bottoms], key=lambda x: x[0])
 
@@ -557,15 +624,19 @@ def process_continuous_file(file_path: str, output_json_dir: str = None, exercic
                         / max(reps_valides[0]["avg_velocity_concentric"], 1e-6) * 100.0), 1)
             if len(reps_valides) >= 2 else 0.0
         ),
+        "weight_kg": poids_kg,
+        "volume_load_kg": round(float(poids_kg * len(reps_valides)), 1) if poids_kg is not None else None,
     }
 
     rapport = {
         "filename": nom_fichier,
         "processed_at": datetime.now(timezone.utc).isoformat(),
         "exercise": exercice,
+        "weight_kg": poids_kg,
         "primary_sensor": capteur,
         "units": {"velocity": unite_vit, "position": unite_pos},
         "trim_window_s": {
+            "method": trim_method,
             "raw_duration_s": round(float(df_50["Temps_s"].iloc[-1]), 2),
             "start_s": round(float(idx_trim_debut * dt), 2),
             "end_s": round(float(idx_trim_fin * dt), 2),
@@ -594,6 +665,7 @@ def process_continuous_file(file_path: str, output_json_dir: str = None, exercic
         "p_p1": p_p1 * facteur_pos,
         "tops": tops,
         "bottoms": bottoms,
+        "anchor_type": anchor_type,
         "pre_cycles": pre_cycles,
         "cycle_median": cycle_median * facteur_pos if cycle_median is not None else None,
         "facteur_pos": facteur_pos,
@@ -627,9 +699,13 @@ def sauvegarder_plot_diagnostic(rapport: dict, out_png_path: str):
 
     axes[1].plot(t, dbg["score"], color="#8e44ad", label="score_mouvement 3D")
     axes[1].axhline(SEUIL_SCORE_IMMOBILE, color="#27ae60", linestyle="--", label="Seuil repos")
-    if dbg["tops"]:
-        axes[1].plot(t[dbg["tops"]], dbg["score"][dbg["tops"]], "o", color="#27ae60", label="TOP recalés")
-    axes[1].set_title("2. Score de mouvement 3D pondéré et recalage des TOP")
+    ancres = dbg["tops"] if dbg["anchor_type"] == "TOP" else dbg["bottoms"]
+    autres = dbg["bottoms"] if dbg["anchor_type"] == "TOP" else dbg["tops"]
+    if ancres:
+        axes[1].plot(t[ancres], dbg["score"][ancres], "o", color="#27ae60", label=f"Ancres ({dbg['anchor_type']}, v=0)")
+    if autres:
+        axes[1].plot(t[autres], dbg["score"][autres], "x", color="#7f8c8d", label="Extremum milieu de rep")
+    axes[1].set_title("2. Score de mouvement 3D pondéré et ancres recalées")
     axes[1].legend(loc="upper right")
     axes[1].grid(True, linestyle=":", alpha=0.6)
 

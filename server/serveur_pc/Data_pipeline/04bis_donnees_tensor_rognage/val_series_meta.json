@@ -1,0 +1,371 @@
+[
+  {
+    "series_id": 0,
+    "stem": "Barbellrow_20260729_133857",
+    "exercise": "Barbellrow",
+    "duration_s": 27.1,
+    "gt_start_s": 3.24,
+    "gt_end_s": 25.24,
+    "n_windows": 131
+  },
+  {
+    "series_id": 1,
+    "stem": "Barbellrow_20260801_123627",
+    "exercise": "Barbellrow",
+    "duration_s": 39.3,
+    "gt_start_s": 3.1,
+    "gt_end_s": 37.94,
+    "n_windows": 192
+  },
+  {
+    "series_id": 2,
+    "stem": "Barbellrow_20260801_124000",
+    "exercise": "Barbellrow",
+    "duration_s": 37.06,
+    "gt_start_s": 3.0,
+    "gt_end_s": 35.7,
+    "n_windows": 181
+  },
+  {
+    "series_id": 3,
+    "stem": "Barbellrow_20260806_113135",
+    "exercise": "Barbellrow",
+    "duration_s": 30.0,
+    "gt_start_s": 2.34,
+    "gt_end_s": 28.02,
+    "n_windows": 146
+  },
+  {
+    "series_id": 4,
+    "stem": "Barbellrow_20260806_113411",
+    "exercise": "Barbellrow",
+    "duration_s": 37.4,
+    "gt_start_s": 2.46,
+    "gt_end_s": 36.28,
+    "n_windows": 183
+  },
+  {
+    "series_id": 5,
+    "stem": "Benchpress_20260721_193836",
+    "exercise": "Benchpress",
+    "duration_s": 50.24,
+    "gt_start_s": 20.94,
+    "gt_end_s": 45.54,
+    "n_windows": 247
+  },
+  {
+    "series_id": 6,
+    "stem": "Benchpress_20260721_194305",
+    "exercise": "Benchpress",
+    "duration_s": 37.22,
+    "gt_start_s": 5.48,
+    "gt_end_s": 33.56,
+    "n_windows": 182
+  },
+  {
+    "series_id": 7,
+    "stem": "Benchpress_20260801_114610",
+    "exercise": "Benchpress",
+    "duration_s": 30.8,
+    "gt_start_s": 9.34,
+    "gt_end_s": 27.02,
+    "n_windows": 150
+  },
+  {
+    "series_id": 8,
+    "stem": "Benchpress_20260808_132148",
+    "exercise": "Benchpress",
+    "duration_s": 36.8,
+    "gt_start_s": 17.72,
+    "gt_end_s": 33.9,
+    "n_windows": 180
+  },
+  {
+    "series_id": 9,
+    "stem": "Curlbiceps_20260725_134909",
+    "exercise": "Curlbiceps",
+    "duration_s": 41.38,
+    "gt_start_s": 5.9,
+    "gt_end_s": 39.92,
+    "n_windows": 202
+  },
+  {
+    "series_id": 10,
+    "stem": "Curlbiceps_20260729_133254",
+    "exercise": "Curlbiceps",
+    "duration_s": 43.84,
+    "gt_start_s": 0.5,
+    "gt_end_s": 41.5,
+    "n_windows": 215
+  },
+  {
+    "series_id": 11,
+    "stem": "Curlbiceps_20260801_124237",
+    "exercise": "Curlbiceps",
+    "duration_s": 41.54,
+    "gt_start_s": 0.94,
+    "gt_end_s": 37.7,
+    "n_windows": 203
+  },
+  {
+    "series_id": 12,
+    "stem": "Curlbiceps_20260806_122330",
+    "exercise": "Curlbiceps",
+    "duration_s": 44.54,
+    "gt_start_s": 0.7,
+    "gt_end_s": 39.42,
+    "n_windows": 218
+  },
+  {
+    "series_id": 13,
+    "stem": "Curlbiceps_20260808_143616",
+    "exercise": "Curlbiceps",
+    "duration_s": 52.24,
+    "gt_start_s": 0.8,
+    "gt_end_s": 49.18,
+    "n_windows": 257
+  },
+  {
+    "series_id": 14,
+    "stem": "Hipthrust_20260807_210334",
+    "exercise": "Hipthrust",
+    "duration_s": 34.08,
+    "gt_start_s": 1.32,
+    "gt_end_s": 32.16,
+    "n_windows": 166
+  },
+  {
+    "series_id": 15,
+    "stem": "Inclinedbenchpress_20260725_124926",
+    "exercise": "Inclinedbenchpress",
+    "duration_s": 46.86,
+    "gt_start_s": 15.78,
+    "gt_end_s": 40.34,
+    "n_windows": 230
+  },
+  {
+    "series_id": 16,
+    "stem": "Lateralraise_20260728_195444",
+    "exercise": "Lateralraise",
+    "duration_s": 19.52,
+    "gt_start_s": 1.66,
+    "gt_end_s": 19.0,
+    "n_windows": 93
+  },
+  {
+    "series_id": 17,
+    "stem": "Lateralraise_20260804_175828",
+    "exercise": "Lateralraise",
+    "duration_s": 34.7,
+    "gt_start_s": 4.28,
+    "gt_end_s": 31.74,
+    "n_windows": 169
+  },
+  {
+    "series_id": 18,
+    "stem": "Lateralraise_20260808_142116",
+    "exercise": "Lateralraise",
+    "duration_s": 42.36,
+    "gt_start_s": 0.5,
+    "gt_end_s": 41.34,
+    "n_windows": 207
+  },
+  {
+    "series_id": 19,
+    "stem": "Latpulldown_20260718_153500",
+    "exercise": "Latpulldown",
+    "duration_s": 40.5,
+    "gt_start_s": 5.84,
+    "gt_end_s": 37.28,
+    "n_windows": 198
+  },
+  {
+    "series_id": 20,
+    "stem": "Latpulldown_20260725_131636",
+    "exercise": "Latpulldown",
+    "duration_s": 42.62,
+    "gt_start_s": 9.0,
+    "gt_end_s": 35.64,
+    "n_windows": 209
+  },
+  {
+    "series_id": 21,
+    "stem": "Latpulldown_20260806_114749",
+    "exercise": "Latpulldown",
+    "duration_s": 45.8,
+    "gt_start_s": 0.28,
+    "gt_end_s": 42.5,
+    "n_windows": 225
+  },
+  {
+    "series_id": 22,
+    "stem": "Latpulldown_20260808_140023",
+    "exercise": "Latpulldown",
+    "duration_s": 41.22,
+    "gt_start_s": 2.34,
+    "gt_end_s": 38.72,
+    "n_windows": 202
+  },
+  {
+    "series_id": 23,
+    "stem": "Latpulldown_20260808_140402",
+    "exercise": "Latpulldown",
+    "duration_s": 48.96,
+    "gt_start_s": 1.9,
+    "gt_end_s": 37.8,
+    "n_windows": 240
+  },
+  {
+    "series_id": 24,
+    "stem": "Militarypress_20260721_200621",
+    "exercise": "Militarypress",
+    "duration_s": 37.84,
+    "gt_start_s": 10.02,
+    "gt_end_s": 32.5,
+    "n_windows": 185
+  },
+  {
+    "series_id": 25,
+    "stem": "Militarypress_20260721_201120",
+    "exercise": "Militarypress",
+    "duration_s": 30.18,
+    "gt_start_s": 8.06,
+    "gt_end_s": 24.74,
+    "n_windows": 146
+  },
+  {
+    "series_id": 26,
+    "stem": "Militarypress_20260804_173510",
+    "exercise": "Militarypress",
+    "duration_s": 26.94,
+    "gt_start_s": 2.4,
+    "gt_end_s": 24.48,
+    "n_windows": 130
+  },
+  {
+    "series_id": 27,
+    "stem": "Onearmdumbellrow_20260722_141102",
+    "exercise": "Onearmdumbellrow",
+    "duration_s": 32.66,
+    "gt_start_s": 6.1,
+    "gt_end_s": 31.06,
+    "n_windows": 159
+  },
+  {
+    "series_id": 28,
+    "stem": "Overheadtricepsextension_20260808_143508",
+    "exercise": "Overheadtricepsextension",
+    "duration_s": 33.7,
+    "gt_start_s": 3.54,
+    "gt_end_s": 32.12,
+    "n_windows": 164
+  },
+  {
+    "series_id": 29,
+    "stem": "Pecfly_20260717_110828",
+    "exercise": "Pecfly",
+    "duration_s": 30.28,
+    "gt_start_s": 2.7,
+    "gt_end_s": 23.56,
+    "n_windows": 147
+  },
+  {
+    "series_id": 30,
+    "stem": "Pecfly_20260728_194052",
+    "exercise": "Pecfly",
+    "duration_s": 37.3,
+    "gt_start_s": 1.9,
+    "gt_end_s": 30.0,
+    "n_windows": 182
+  },
+  {
+    "series_id": 31,
+    "stem": "Pecfly_20260801_121326",
+    "exercise": "Pecfly",
+    "duration_s": 44.14,
+    "gt_start_s": 3.78,
+    "gt_end_s": 38.0,
+    "n_windows": 216
+  },
+  {
+    "series_id": 32,
+    "stem": "Pecfly_20260801_122507",
+    "exercise": "Pecfly",
+    "duration_s": 33.16,
+    "gt_start_s": 2.1,
+    "gt_end_s": 31.74,
+    "n_windows": 161
+  },
+  {
+    "series_id": 33,
+    "stem": "RDL_20260727_134922",
+    "exercise": "RDL",
+    "duration_s": 34.9,
+    "gt_start_s": 6.86,
+    "gt_end_s": 29.62,
+    "n_windows": 170
+  },
+  {
+    "series_id": 34,
+    "stem": "Reardelt_20260729_132219",
+    "exercise": "Reardelt",
+    "duration_s": 33.54,
+    "gt_start_s": 0.8,
+    "gt_end_s": 32.28,
+    "n_windows": 163
+  },
+  {
+    "series_id": 35,
+    "stem": "Reardelt_20260806_120451",
+    "exercise": "Reardelt",
+    "duration_s": 32.76,
+    "gt_start_s": 1.0,
+    "gt_end_s": 32.12,
+    "n_windows": 159
+  },
+  {
+    "series_id": 36,
+    "stem": "Reardelt_20260806_120912",
+    "exercise": "Reardelt",
+    "duration_s": 38.72,
+    "gt_start_s": 1.0,
+    "gt_end_s": 36.92,
+    "n_windows": 189
+  },
+  {
+    "series_id": 37,
+    "stem": "Squat_20260720_123533",
+    "exercise": "Squat",
+    "duration_s": 52.82,
+    "gt_start_s": 13.9,
+    "gt_end_s": 49.9,
+    "n_windows": 260
+  },
+  {
+    "series_id": 38,
+    "stem": "Squat_20260727_132030",
+    "exercise": "Squat",
+    "duration_s": 46.06,
+    "gt_start_s": 12.96,
+    "gt_end_s": 43.4,
+    "n_windows": 226
+  },
+  {
+    "series_id": 39,
+    "stem": "Squat_20260727_133907",
+    "exercise": "Squat",
+    "duration_s": 74.18,
+    "gt_start_s": 17.8,
+    "gt_end_s": 62.42,
+    "n_windows": 366
+  },
+  {
+    "series_id": 40,
+    "stem": "Underhandtricepsextension_20260728_195210",
+    "exercise": "Underhandtricepsextension",
+    "duration_s": 25.34,
+    "gt_start_s": 0.56,
+    "gt_end_s": 24.4,
+    "n_windows": 122
+  }
+]

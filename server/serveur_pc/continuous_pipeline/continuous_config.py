@@ -10,10 +10,10 @@ SEUIL_VAR_ACC = 0.2
 SEUIL_DEV_GRAVITE = 0.5
 SEUIL_MOY_GYR = 0.3
 SEUIL_SCORE_IMMOBILE = 2.5
-TRIM_SMOOTH_WIN_SEC = 1.5
-TRIM_ADAPTIVE_RATIO = 0.45
-MAX_PAUSE_INTRA_SERIE_SEC = 4.0
-MARGE_TRIM_SEC = 1.5
+TRIM_SMOOTH_WIN_SEC = 2.0
+TRIM_ADAPTIVE_RATIO = 0.35
+MAX_PAUSE_INTRA_SERIE_SEC = 5.0
+MARGE_TRIM_SEC = 0.8
 
 # ACP robuste : quantile maximal de score_mouvement inclus dans le fit (exclut les chocs de rackage)
 PCA_SCORE_QUANTILE_MAX = 95.0
@@ -21,6 +21,12 @@ PCA_SCORE_QUANTILE_MAX = 95.0
 # Recalage fin (snapping) et resserrage des plats de repos aux bornes des cycles
 SNAPPING_WINDOW_SEC = 0.2
 FRAC_VIT_DEMARRAGE_CYCLE = 0.12
+
+# Choix de l'ancre (TOP/BOTTOM) : écart d'angle gravité minimal pour trancher par l'orientation
+SEUIL_DIFF_ANGLE_ANCRE_DEG = 20.0
+
+# Hystérésis adaptative en Passe 1 (évite les faux extrema sur les ralentissements proches de l'échec)
+PASSE1_ADAPT_AMP_RATIO = 0.35
 
 # Contrôle qualité des cycles (conservateur : évite de supprimer de vraies répétitions)
 RESAMPLE_POINTS_FORME = 50
@@ -113,3 +119,13 @@ def resoudre_exercice(nom_fichier: str) -> str:
         if cle.lower() == candidat.lower():
             return cle
     return "Defaut"
+
+
+def extraire_poids_kg(nom_fichier: str):
+    """Extrait la charge en kg depuis un nom de fichier contenant _<POIDS>KG (ex. _80KG, _12.5KG)."""
+    import re
+    m = re.search(r"_(\d+(?:\.\d+)?)KG(?=[_.]|$)", nom_fichier, flags=re.IGNORECASE)
+    if not m:
+        return None
+    val = float(m.group(1))
+    return int(val) if val.is_integer() else val

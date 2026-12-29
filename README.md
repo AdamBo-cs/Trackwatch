@@ -9,54 +9,41 @@
   <em>Kotlin (Wear OS 3.0+ / API 30+) &middot; TensorFlow Lite &middot; Python (FastAPI, SciPy, scikit-learn, Keras, SQLAlchemy) &middot; React 19 &middot; Recharts</em>
 </p>
 
-> **Technical Documentation:** See [`architecture.md`](architecture.md) for system diagrams, API contracts, and database schema, [`GUIDE_LANCEMENT_ET_TODO.md`](GUIDE_LANCEMENT_ET_TODO.md) for local setup instructions and the engineering backlog, and [`server/serveur_pc/continuous_pipeline/README.md`](server/serveur_pc/continuous_pipeline/README.md) for continuous post-session CLI details.
+> **Additional Documentation:**
+> - [`architecture.md`](architecture.md) — detailed system diagrams, API contracts, and database schema (French)
+> - [`GUIDE_LANCEMENT_ET_TODO.md`](GUIDE_LANCEMENT_ET_TODO.md) — local setup instructions and engineering backlog (French)
+> - [`server/serveur_pc/continuous_pipeline/README.md`](server/serveur_pc/continuous_pipeline/README.md) — continuous post-session CLI reference (French)
+
+---
+
+## Table of Contents
+
+1. [Project Overview](#project-overview)
+2. [System Architecture](#system-architecture)
+3. [Mathematical & Algorithmic Methodology](#mathematical--algorithmic-methodology)
+4. [Worked Example: Untrimmed Bench Press](#worked-example-untrimmed-bench-press)
+5. [Results & Diagnostic Visualizations](#results--diagnostic-visualizations)
+6. [Repository Structure](#repository-structure)
+7. [Quick Start](#quick-start)
+8. [Research Direction & Roadmap](#research-direction--roadmap)
 
 ---
 
 ## Project Overview
 
-TrackWatch is a full-stack embedded ML and biomechanics system designed to identify weightlifting exercises automatically, reconstruct bar and limb kinematics from raw smartwatch IMU data, and ultimately optimize training progression through state-space modeling and optimal control.
+TrackWatch is a full-stack embedded ML and biomechanics system that automatically identifies weightlifting exercises, reconstructs bar and limb kinematics from raw smartwatch IMU data, and lays the foundation for closed-loop training optimization via state-space modeling and optimal control.
 
-Every layer—from 50 Hz sensor acquisition and on-wrist neural inference to digital signal processing, anti-drift integration, backend persistence, and interactive kinematic visualization—is built end to end.
+Every layer of the stack is built end to end: 50 Hz wearable acquisition, on-wrist TFLite inference, digital signal processing, anti-drift double integration, FastAPI persistence, and interactive kinematic visualization.
 
-### What Is Currently Implemented
+### What Is Implemented Today
 
-- **Wear OS Application & Edge Inference (`android_app/`)**
-  - **Smart Mode (Single-Set On-Device AI):** Streams 6-axis IMU data (`Acc` + `Gyr`) in memory, linearly interpolates to a uniform 50 Hz grid, and runs an embedded TensorFlow Lite 1D CNN (`modele_trackwatch.tflite`) across 16 classes (15 exercises + `Nothing`) using window-averaged probability voting, followed by a load/repetition confirmation screen.
-  - **Continuous Mode (`continuous/`, Full-Session Capture):** `ContinuousSessionService` runs as a `health` foreground service with a partial `WakeLock` (screen-off capture supported), an 8 s raw pre-roll ring buffer to avoid losing the first repetition, single-threaded buffered CSV writes, and optional heart-rate capture (`TYPE_HEART_RATE`, `SensorType=21`). An energy/variance hysteresis state machine transitions `IDLE -> RECORDING` (`energy >= 1.6` for 1 s), runs TFLite inference at 1 Hz only while `RECORDING`, stops after `energy < 0.6` for 10 s or mean `p(Nothing) >= 0.80` over 10 inferences (or 120 s cap), discards `< 6 s` / `Nothing`-only bursts, and uploads files (`CONTINUOUS_<EXO>_<YYYYMMDD_HHMMSS>.csv`) via `SYNC CONTINU`.
-  - **Local Mode (Dataset Collection):** Records labeled raw IMU logs to CSV for offline training and DSP experiments.
-
-- **Continuous Post-Session Biomechanics Engine (`server/serveur_pc/continuous_pipeline/`)**
-  - Dedicated pipeline (isolated from `Data_pipeline/` and `Radar_chart/`) accepting both raw Wear OS CSVs (`Timestamp,SensorType,X,Y,Z`, optional `SensorType=21` HR) and pre-interpolated 50 Hz CSVs (`Temps_s,Acc_*,Gyr_*`).
-  - Combines 3D exercise-weighted stillness scoring (`score_mouvement`), adaptive smoothed trimming, shock-robust PCA, anchor-free Pass 1 discovery (`0.2 Hz` high-pass Butterworth), rest-anchor snapping and boundary tightening, conservative anti-rack/setup cycle quality control, and exact Pass 2 local ZUPT/ZPUT without high-pass distortion.
-  - Outputs structured JSON reports (set summary, heart rate, valid reps, rejected reps with explicit reasons, and per-rep curves) plus 4-panel diagnostic PNG plots.
-
-- **Leak-Free DSP & Machine Learning Pipeline (`server/serveur_pc/Data_pipeline/`)**
-  - **Preprocessing & Trimming:** 50 Hz linear resampling, 4th-order zero-phase Butterworth low-pass filtering ($f_c = 10\text{ Hz}$), and Disjoint Template Matching (STAC) paired with a PyQtGraph interactive editor to isolate active sets and automatically export `Nothing` segments.
-  - **Leak-Free Evaluation (`data_03_04.py`):** Stratified 80/20 train/validation split strictly at the **recording/series level** so overlapping 4 s sliding windows (80% overlap, 0.8 s stride) never leak between train and validation. Segments sharing a `YYYYMMDD_HHMMSS` timestamp are grouped together.
-  - **1D CNN & Per-Series Validation (`training_cnn.ipynb`):** Trains a 16-class 1D CNN on `(200, 6)` windows and evaluates both window-level metrics and series-level predictions (mean softmax probability & majority vote), with per-series sliding-window prediction histograms and an explicit reading legend.
-
-- **Offline Research Biomechanics (`server/serveur_pc/Radar_chart/`)**
-  - Legacy offline workflow where PCA is applied at step 3 (`data_ACP_converter.py`, `03_data_STAC/` to `04_data_ACP/`) to feed the 15-exercise presets in `integration.py`.
-
-- **Backend API & Web Analytics Dashboard (`server/serveur_pc/api/` & `frontend/`)**
-  - **FastAPI + SQLAlchemy** server (SQLite locally, PostgreSQL via `DATABASE_URL`) supporting single-set uploads (`POST /api/upload/training`, `POST /api/upload/analyze`) and continuous mode endpoints (`POST /api/upload/continuous`, `GET /api/continuous/sessions`, `GET /api/continuous/sessions/{json_filename}`) executed asynchronously via `BackgroundTasks`.
-  - **React 19 + Vite + Tailwind CSS + Recharts** web app with an interactive `History` view and Focus State velocity dashboard.
-
-### Research Direction & Next Milestones
-
-1. **Neural Architecture Benchmarking, Automated Trimming & Calibration**
-   - Benchmark alternative time-series architectures on the leak-free series-level split—including `BatchNormalization` + `GlobalAveragePooling1D` compact CNNs (~46k params), **1D ResNet / InceptionTime**, **Temporal Convolutional Networks (TCN)**, **CNN-LSTM / BiGRU** hybrids, and lightweight **Time-Series Transformers**—comparing unseen-series generalization (`val_loss`, series-level F1, calibration) against TFLite footprint and latency on Wear OS.
-   - **Neural-Network-Based Automatic Set Trimming:** Replace threshold/STAC heuristics with a dedicated segmentation model trained on short 1 s sliding windows (`data_03_04bis.py` / `04bis_donnees_tensor_rognage/`) to detect exact `Active` vs. `Nothing` boundaries across exercises.
-   - Add IMU-specific augmentation (3D axis perturbations, amplitude scaling, sensor jitter) and probability calibration (class weights, L2 weight decay, label smoothing, `EarlyStopping` + `ReduceLROnPlateau`).
-
-2. **Performance Forecasting & Training Optimization (Kalman Filter + MPC)**
-   - **Latent State Estimation (Kalman Filter / EKF):** Model athlete fitness, acute/chronic fatigue, and readiness as a discrete-time state-space system fusing noisy session-level biomechanical KPIs (concentric velocity, intra-set velocity loss, range of motion, `PC3` stability, volume load) with explicit uncertainty bounds.
-   - **Closed-Loop Load Prescription (MPC):** Embed the filtered state-space model inside a receding-horizon **Model Predictive Controller** to prescribe upcoming intensity, volume, and recovery while respecting fatigue ceilings and velocity-loss constraints.
-
-3. **Production Pipeline Unification & Real-Time Edge Counting**
-   - Align watch-side preprocessing (`APPLY_BUTTERWORTH_FILTER`) with newly exported filtered TFLite models.
-   - Unify `/api/upload/analyze` and `continuous_pipeline/` outputs with `api/services.py` and the SQLAlchemy database, parse exercise/load/rep metadata automatically, and port `findpeaksv1.py` to Kotlin for real-time on-wrist rep counting.
+| Layer | Module | Key Capabilities |
+| :--- | :--- | :--- |
+| **Wear OS App** | `android_app/` | Three capture modes: **Local** (raw CSV), **Smart** (on-device 16-class TFLite 1D CNN + load/rep picker), and **Continuous** (`ForegroundService` + `WakeLock`, 8 s pre-roll buffer, energy/NN hysteresis, optional heart rate `SensorType=21`, beep/vibration + quick exercise/weight confirmation screen with remembered weights, automatic `WorkManager` HTTPS sync). |
+| **Continuous Biomechanics** | `server/serveur_pc/continuous_pipeline/` | Post-session kinematics engine for raw untrimmed sets: 1D CNN automatic trimmer (`TrimmerCNN1D`, IoU `0.915` / Recall `0.982` on unseen sets) with tuned heuristic fallback, shock-robust PCA, anchor-free Pass 1 + adaptive hysteresis, gravity-orientation anchor selection, conservative cycle QC, exact Pass 2 ZUPT/ZPUT, weight/tonnage parsing, JSON + 4-panel PNG reports. |
+| **ML & DSP Pipeline** | `server/serveur_pc/Data_pipeline/` | 50 Hz resampling, 4th-order Butterworth low-pass filtering ($f_c = 10\text{ Hz}$), STAC endpoint detection + PyQtGraph editor, stratified 80/20 **series-level** split (`data_03_04.py`), and 1D CNN training with per-series validation histograms (`training_cnn.ipynb`). |
+| **Offline Kinematics** | `server/serveur_pc/Radar_chart/` | Legacy offline research workflow applying PCA at step 3 (`data_ACP_converter.py`) to feed the 15-exercise presets in `integration.py`. |
+| **Backend & WebApp** | `server/serveur_pc/api/` & `frontend/` | FastAPI + SQLAlchemy API (`X-API-Key` upload auth, `/api/health`, ngrok HTTPS tunnel ready) serving the built 5-tab React 19 + Recharts WebApp directly (Training with 3-view interactive muscle fatigue map, session-grouped History with multi-set ZPUT overlays, AI Coach, Le Labo, Profile). |
 
 ---
 
@@ -74,64 +61,182 @@ graph LR
     Offline -.->|Exercise presets & ZUPT/ZPUT| StoreCont
 ```
 
+### Continuous Capture State Machine (On-Watch)
+
+To record a full 1-hour workout without draining battery or losing the start of a set, `ContinuousSessionService` decouples lightweight motion detection from neural inference:
+
+- **Pre-Roll Ring Buffer:** Continuously holds the last `8 s` of raw IMU samples in memory.
+- **`IDLE -> RECORDING` Trigger:** Fires when rolling `1 s` motion energy stays `>= 1.6` for `1 s` (2 consecutive `500 ms` ticks), flushing the 8 s pre-roll into a new CSV file.
+- **On-Demand Inference:** Runs TFLite at `1 Hz` **only** while `RECORDING`.
+- **`RECORDING -> IDLE` Stop Hysteresis:** Ends the set when `energy < 0.6` for `10 s`, or mean `p(Nothing) >= 0.80` over the last 10 inferences, or the `120 s` safety cap is reached. Segments `< 6 s` or classified strictly as `Nothing` are discarded.
+
 ---
 
-## Signal Processing, Kinematics & ML Methodology
+## Mathematical & Algorithmic Methodology
 
 The raw smartwatch stream is a 6-channel multivariate time series (plus optional heart rate in Continuous Mode):
 
 $$
-S(t) = [A_x(t), A_y(t), A_z(t), G_x(t), G_y(t), G_z(t)]
+S(t) = \bigl[A_x(t),\, A_y(t),\, A_z(t),\, G_x(t),\, G_y(t),\, G_z(t)\bigr]
 $$
+
+where $\mathbf{A}(t) \in \mathbb{R}^3$ is linear acceleration ($\text{m/s}^2$) and $\mathbf{G}(t) \in \mathbb{R}^3$ is angular velocity ($\text{rad/s}$).
+
+---
 
 ### 1. Resampling and Low-Pass Filtering
 
-Android sensor callbacks are event-driven and irregularly spaced. Recordings are linearly interpolated onto a uniform $f_s = 50\text{ Hz}$ grid and filtered with a 4th-order zero-phase Butterworth low-pass filter ($f_c = 10\text{ Hz}$) to suppress high-frequency mechanical noise while preserving human lifting dynamics.
+Android sensor callbacks are event-driven and irregularly spaced. Each channel is linearly interpolated onto a uniform grid with sampling frequency $f_s = 50\text{ Hz}$ ($\Delta t = 0.02\text{ s}$) and passed through a 4th-order zero-phase Butterworth low-pass filter ($f_c = 10\text{ Hz}$) to remove high-frequency mechanical vibrations while preserving human lifting dynamics.
 
-> **Deployment Alignment Note:** `data_01_02.py` applies the 10 Hz Butterworth filter prior to exporting `03_donnees_trimmed/` (verified at only 0.43% signal energy above 12 Hz on a sample squat). On the watch, `SignalProcessor.kt` has `applyFiltFilt` commented out and `ContinuousClassifier.kt` defaults `APPLY_BUTTERWORTH_FILTER = false` to stay consistent with the older deployed `modele_trackwatch.tflite`. Re-enable watch-side filtering whenever deploying a model trained from the filtered pipeline.
+> **Deployment Alignment Note:** `data_01_02.py` applies the 10 Hz Butterworth filter before exporting `03_donnees_trimmed/` (verified at 0.43% signal energy above 12 Hz on a sample squat). On Wear OS, `SignalProcessor.kt` has `applyFiltFilt` commented out and `ContinuousClassifier.kt` defaults `APPLY_BUTTERWORTH_FILTER = false` to match the older deployed `modele_trackwatch.tflite`. Re-enable watch-side filtering whenever exporting a new TFLite model from the filtered dataset.
+
+---
 
 ### 2. STAC Endpoint Detection (Offline ML Dataset Preparation)
 
-To isolate active sets from setup/rest periods when building the training dataset (`Data_pipeline/`), Disjoint Template Matching scans non-overlapping candidate windows ($W_{test} \cap W_{ref} = \emptyset$) and computes the maximum local Pearson correlation across accelerometer and gyroscope signals:
+To isolate active sets when building the ML dataset (`Data_pipeline/`), Disjoint Template Matching compares each reference window $W_{\text{ref}}$ against non-overlapping candidate windows ($W_{\text{test}} \cap W_{\text{ref}} = \emptyset$) via Pearson correlation:
 
 $$
-r = \frac{\sum (W_{ref} - \mu_{ref})(W_{test} - \mu_{test})}{\sqrt{\sum (W_{ref} - \mu_{ref})^2 \sum (W_{test} - \mu_{test})^2}}, \qquad Score(t) = \max(r_{acc}(t), r_{gyr}(t))
+r = \frac{\sum (W_{\text{ref}} - \mu_{\text{ref}})(W_{\text{test}} - \mu_{\text{test}})}{\sqrt{\sum (W_{\text{ref}} - \mu_{\text{ref}})^2 \sum (W_{\text{test}} - \mu_{\text{test}})^2}}, \qquad \mathrm{Score}_{\text{STAC}}(t) = \max\!\bigl(r_{\text{acc}}(t),\, r_{\text{gyr}}(t)\bigr)
 $$
 
-Regions exceeding the correlation threshold (with safety padding) define the active exercise; surrounding segments are automatically labeled `Nothing`.
+Contiguous regions where $\mathrm{Score}_{\text{STAC}}(t)$ exceeds the threshold define the active set; surrounding setup and rest segments are exported under the `Nothing` class.
 
-### 3. Continuous Mode Kinematics Pipeline (`continuous_pipeline/`)
+---
 
-Continuous recordings contain pre-roll stillness, setup movements, pauses, and post-set rack slams. Each recording passes through seven stages:
+### 3. Continuous Mode Kinematics Engine (`continuous_pipeline/`)
 
-1. **Exercise-Weighted 3D Stillness Score (`score_mouvement`):** Evaluates a 0.25 s rolling window combining accelerometer variance, deviation from gravity ($g = 9.81\text{ m/s}^2$), and mean gyroscope norm, weighted by the exercise's primary sensor (`poids_acc`, `poids_gyr` in `continuous_config.py`):
+Direct double integration of MEMS IMU signals suffers from quadratic drift ($O(t^2)$). Moreover, untrimmed recordings contain setup movements, intra-set pauses, near-failure sticking points, and post-set rack slams. The engine resolves this in seven structured stages:
+
+#### Stage A — Exercise-Weighted 3D Stillness Score
+
+Over a centered $0.25\text{ s}$ rolling window, the pipeline computes a non-negative motion score using accelerometer norm variance, deviation from gravity ($g = 9.81\text{ m/s}^2$), and mean angular speed, weighted by the exercise profile (`poids_acc`, `poids_gyr` in `continuous_config.py`):
+
+$$
+\mathrm{score}(t) = 2 \left[ w_{\text{acc}} \left( \frac{\mathrm{Var}(\|\mathbf{A}\|)}{0.2} + \frac{\overline{\bigl|\|\mathbf{A}\| - g\bigr|}}{0.5} \right) + w_{\text{gyr}} \frac{\overline{\|\mathbf{G}\|}}{0.3} \right]
+$$
+
+Values near $0$ indicate a stationary wrist; $\mathrm{score}(t) \le 2.5$ is treated as stationary.
+
+#### Stage B — Automatic Trimming (1D CNN Primary + Adaptive Heuristic Fallback)
+
+By default, `nn_trimmer.py` runs a compact PyTorch 1D CNN (**`TrimmerCNN1D`**, 26,477 parameters, trained via `Data_pipeline/data_03_04bis.py` + `train_trimmer.py` on 1 s sliding windows at 0.2 s stride, strictly split at the series level) to predict $p(\text{Active} \mid t)$ across the recording, smooths with a rolling median, merges pauses $\le 4.5\text{ s}$, and keeps the highest-probability-mass block with a $0.6\text{ s}$ margin. On 41 unseen validation series, it achieves **IoU = 0.915 (median 0.940)**, **Recall = 0.982**, and **Precision = 0.933** (vs. **IoU = 0.773** for the tuned energy heuristic).
+
+If `modele_trimmer.pt` is unavailable, the pipeline falls back transparently to `trimming_grossier`, which computes a $2.0\text{ s}$ rolling median $\tilde{s}(t)$ of $\mathrm{score}(t)$ and applies:
+
+$$
+\tau_{\text{trim}} = \max\!\Bigl(2.5,\; 0.35 \cdot P_{65}\bigl(\{\tilde{s}(t) \mid \tilde{s}(t) > 2.5\}\bigr)\Bigr)
+$$
+
+merging intra-set pauses $\le 5.0\text{ s}$ and keeping the longest block with a $0.8\text{ s}$ margin on each side.
+
+#### Stage C — Shock-Robust PCA Alignment
+
+To achieve watch-orientation invariance without letting violent rack impacts rotate the principal axis, 3-component PCA is fitted separately on $\mathbf{A}$ and $\mathbf{G}$ using only samples below the 95th percentile of motion score:
+
+$$
+\mathcal{M} = \bigl\{t \mid \mathrm{score}(t) \le P_{95}(\mathrm{score})\bigr\}
+$$
+
+All trimmed samples are then centered by the mean over $\mathcal{M}$ and projected onto `PC1`–`PC3`. Translation lifts (e.g. Squat, Bench Press) use `Acc_PC1`; rotational lifts (e.g. Bicep Curl, Lateral Raise, Pec Fly) use `Gyr_PC1`.
+
+#### Stage D — Anchor-Free Pass 1 Discovery & Adaptive Hysteresis
+
+Let $x(t)$ be the median-centered primary `PC1` signal. Pass 1 integrates $x(t)$ and applies a zero-phase $0.2\text{ Hz}$ high-pass Butterworth filter $\mathcal{H}_{0.2}$ to suppress drift without needing prior rest anchors:
+
+$$
+v_{P1}(t) = \begin{cases}
+\mathcal{H}_{0.2}\!\left(\int_0^t x(\tau)\,d\tau\right) & \text{if sensor} = \text{Acc} \\
+\mathcal{H}_{0.2}\bigl(x(t)\bigr) & \text{if sensor} = \text{Gyr}
+\end{cases},
+\qquad
+p_{P1}(t) = \mathcal{H}_{0.2}\!\left(\int_0^t v_{P1}(\tau)\,d\tau\right)
+$$
+
+Candidate `TOP` and `BOTTOM` extrema are extracted in two hysteresis passes:
+
+1. An initial pass with exercise floor $\Delta_{\min}$ (`seuil_amp`) estimates typical peak-to-peak excursions $\Delta p_k = |p_{P1}(e_{k+1}) - p_{P1}(e_k)|$.
+2. A second pass uses an **adaptive hysteresis threshold**:
+
+$$
+\Delta_{\text{adapt}} = \max\!\bigl(\Delta_{\min},\; 0.35 \cdot P_{65}(\Delta p)\bigr)
+$$
+
+This prevents micro-hesitations or near-failure sticking points from creating spurious mid-rep extrema while preserving full slow repetitions.
+
+#### Stage E — Rest-Anchor Snapping, Gravity-Orientation Selection & Boundary Tightening
+
+1. **Snapping:** Each extremum index $e_k$ is snapped to the calmest instant within $\pm 0.2\text{ s}$: $e_k^* = \arg\min_{|t - e_k| \le 0.2\text{ s}} \mathrm{score}(t)$.
+2. **Anchor Type Selection (`TOP` vs. `BOTTOM`):** Because PCA eigenvectors have arbitrary sign, the pipeline compares the mean gravity vector at the start of the set $\bar{\mathbf{g}}_{\text{start}}$ (first $0.3\text{ s}$) against the gravity vector at `TOP` and `BOTTOM` extrema:
 
    $$
-   \text{score}(t) = 2 \left[ w_{acc}\left(\frac{\mathrm{Var}(\|A\|)}{0.2} + \frac{\overline{|\|A\| - g|}}{0.5}\right) + w_{gyr}\frac{\overline{\|G\|}}{0.3} \right]
+   \theta(\mathbf{u}, \mathbf{v}) = \arccos\!\left(\frac{\mathbf{u} \cdot \mathbf{v}}{\|\mathbf{u}\|\,\|\mathbf{v}\|}\right)
    $$
 
-   Values near `0` indicate a stationary wrist; `<= 2.5` is treated as stationary.
+   If $|\theta_{\text{TOP}} - \theta_{\text{BOTTOM}}| > 20^\circ$ (rotational lifts), the extremum matching the starting wrist orientation is selected as the rep boundary. Otherwise (translation lifts where wrist angle barely changes), the extremum type with the lower median $\mathrm{score}(t)$ is chosen.
+3. **Plateau Tightening:** For each alternating triplet $(t_{\text{start}}, t_{\text{mid}}, t_{\text{end}})$, `start` advances and `end` retreats through flat rest plateaus where both $\mathrm{score}(t) \le 2.5$ and $|v_{P1}(t)| \le 0.12\,v_{\text{peak}}$, ensuring pauses do not dilute rep tempo or velocity.
 
-2. **Adaptive Smoothed Trimming (`trimming_grossier`):** Computes a 1.5 s rolling median of `score_mouvement`, derives an adaptive threshold `max(2.5, 0.45 * P65(score_smooth > 2.5))`, merges intra-set gaps up to 4.0 s, selects the longest contiguous active block (discarding isolated setup/rack bursts), and keeps a 1.5 s safety margin on each side.
+#### Stage F — Exact Pass 2 Integration (ZUPT / ZPUT)
 
-3. **Shock-Robust PCA Alignment (`appliquer_acp`):** Fits 3-component PCA separately on `Acc` and `Gyr` while excluding samples above the 95th percentile of `score_mouvement` so violent rack slams cannot rotate `PC1` away from the true movement axis. All samples are then projected onto `PC1`–`PC3`.
+For each candidate cycle $[t_0, t_1]$, integration is performed **locally without any high-pass filter**, enforcing zero velocity (**ZUPT**) and zero net displacement (**ZPUT**) at both stationary endpoints via linear drift removal:
 
-4. **Anchor-Free Pass 1 Discovery:** Integrates the median-centered primary signal (`Acc_PC1` or `Gyr_PC1`) and applies a zero-phase `0.2 Hz` high-pass Butterworth filter to eliminate drift without requiring manual rest anchors, yielding candidate `TOP` and `BOTTOM` extrema.
+$$
+v_{\text{clean}}(t) = v_{\text{raw}}(t) - \left[ v_{\text{raw}}(t_0) + \frac{t - t_0}{t_1 - t_0}\bigl(v_{\text{raw}}(t_1) - v_{\text{raw}}(t_0)\bigr) \right]
+$$
 
-5. **Rest-Anchor Snapping & Boundary Tightening:** Removes artificial boundary extrema (`0`, `len - 1`), snaps each extremum to `argmin(score_mouvement)` within $\pm 0.2\text{ s}$, automatically picks the more stationary extremum type (`TOP` or `BOTTOM`) as the cycle anchor to stay robust against PCA sign flips, and advances/retreats `start` and `end` through flat resting plateaus (`score <= 2.5` and $|v_{P1}| \le 0.12\,v_{peak}$).
+$$
+p_{\text{clean}}(t) = p_{\text{raw}}(t) - \left[ p_{\text{raw}}(t_0) + \frac{t - t_0}{t_1 - t_0}\bigl(p_{\text{raw}}(t_1) - p_{\text{raw}}(t_0)\bigr) \right]
+$$
 
-6. **Conservative Cycle Quality Control:** Evaluates each candidate repetition using **real** kinematic checks (duration ratio outside `[0.35x, 2.50x]` or amplitude ratio outside `[0.30x, 3.00x]` of the set median, gravity-vector tilt `> 40 deg` on edge cycles / `> 60 deg` on internal cycles) plus shape correlation computed on a **temporary 50-point resample** against the median cycle (hard reject only if `corr < 0.0`; weak shape `corr < 0.40` rejects only when paired with a secondary anomaly, otherwise the rep is kept with `warnings: ["forme_variable"]`). Real tempo and duration differences are preserved for Pass 2.
+From $(v_{\text{clean}}, p_{\text{clean}})$ on the exact raw timestamps, the engine extracts range of motion (`cm` or `deg`), mean and peak concentric velocity (`m/s` or `rad/s`), eccentric/concentric tempo (`s`), lateral stability ($\mathrm{Var}(\text{PC3})$), and intra-set velocity loss:
 
-7. **Exact Pass 2 Integration (ZUPT / ZPUT):** Re-integrates each validated cycle locally on its exact raw timestamps **without high-pass filtering**, applying linear drift correction on both velocity (**ZUPT**) and position (**ZPUT**) to extract range of motion (`cm` or `deg`), concentric mean/peak velocity (`m/s` or `rad/s`), eccentric/concentric tempo, lateral stability (`PC3` variance), and intra-set velocity loss (%).
+$$
+\mathrm{VL} = \frac{v_{\text{first}} - v_{\text{last}}}{v_{\text{first}}} \times 100\%
+$$
 
-### 4. Leak-Free 1D CNN & Per-Series Histograms (`Data_pipeline/`)
+#### Stage G — Conservative Cycle Quality Control
 
-- **Tensor Format & Split:** 4 s sliding windows at 50 Hz (`(200, 6)`, 0.8 s stride / 80% overlap). `data_03_04.py` performs a stratified 80/20 split per class at the **recording level**, guaranteeing zero shared recordings between training and the **67 unseen validation series** (`1,601` windows across all 16 classes).
-- **Current Saved Baseline (`training_cnn.ipynb`):** `Conv1D(64, k=3)` -> `MaxPooling1D(2)` -> `Conv1D(128, k=3)` -> `MaxPooling1D(2)` -> `Flatten` -> `Dense(128)` -> `Dropout(0.5)` -> `Softmax(16)` (25 epochs, Adam).
-- **Per-Series Validation Histograms:** For each unseen validation series, plots:
-  - **Green band:** ground-truth class.
-  - **Blue bar:** percentage (and exact count) of sliding windows predicting that class (`argmax`).
-  - **Orange bar:** mean softmax probability assigned to that class across all windows in the series.
+Each candidate cycle is checked against the set median to filter out unrack/rack artifacts without discarding slow or fatigued repetitions:
+
+| Criterion | Rejection Condition | Purpose |
+| :--- | :--- | :--- |
+| **Duration ratio** | $T_k < 0.35\,\tilde{T}$ or $T_k > 2.50\,\tilde{T}$ | Rejects micro-twitches or multi-rep stalls |
+| **Amplitude ratio** | $A_k < 0.30\,\tilde{A}$ or $A_k > 3.00\,\tilde{A}$ | Rejects tiny bumps or violent rack slams |
+| **Gravity tilt** | $\theta(\bar{\mathbf{g}}_{t_0}, \bar{\mathbf{g}}_{t_1}) > 40^\circ$ (edge) or $> 60^\circ$ (internal) | Rejects wrist rotation when racking/unracking |
+| **Shape correlation** | $\rho_k < 0.0$ (hard) or $\rho_k < 0.40$ + secondary anomaly (soft) | Computed on a **temporary 50-pt resample** vs. the median cycle; real rep duration is untouched |
+
+Cycles with $0.0 \le \rho_k < 0.40$ and no secondary anomaly are **kept** and flagged with `warnings: ["forme_variable"]`.
+
+---
+
+### 4. Leak-Free 1D CNN Classification (`Data_pipeline/`)
+
+- **Windowing & Split:** 4 s sliding windows at 50 Hz (`(200, 6)`, 0.8 s stride / 80% overlap). `data_03_04.py` applies a stratified 80/20 split **strictly at the recording/series level** (grouping timestamped segments so `Nothing_*_1`/`*_2` never split), guaranteeing zero overlap between training and the **67 unseen validation series** (`1,601` windows across 16 classes).
+- **Saved Baseline (`training_cnn.ipynb`):** `Conv1D(64, k=3)` -> `MaxPooling1D(2)` -> `Conv1D(128, k=3)` -> `MaxPooling1D(2)` -> `Flatten` -> `Dense(128)` -> `Dropout(0.5)` -> `Softmax(16)` (25 epochs, Adam).
+- **Per-Series Validation Histograms:** Each unseen validation series is plotted with a **green band** (ground-truth class), **blue bars** (% and count of windows predicting each class via `argmax`), and **orange bars** (mean softmax probability across all windows).
+
+---
+
+## Worked Example: Untrimmed Bench Press
+
+To illustrate how all seven stages operate together, consider the raw untrimmed recording `Benchpress_20260801_114610.csv` (`30.78 s`, 10 real reps followed by bar racking):
+
+1. **Resampling & Filtering:** Raw irregular Wear OS timestamps are interpolated to 50 Hz (`1,540` samples) and low-pass filtered at 10 Hz.
+2. **Stillness Scoring (`w_acc = 0.85, w_gyr = 0.15`):** Produces `score(t)`—low during setup (`0–6.5 s`), periodic peaks during the 10 reps, and a massive spike (`> 160`) at `28–29 s` when slamming the bar back onto the rack.
+3. **Adaptive Trimming:** The rolling median derives $\tau_{\text{trim}} = 7.31$, cutting out the initial `6.54 s` of setup and retaining `[6.54 s, 30.78 s]`.
+4. **Shock-Robust PCA:** Samples with `score > P95` (the rack slam) are excluded from the PCA fit so `Acc_PC1` stays locked onto the vertical press axis.
+5. **Pass 1, Snapping & Tightening:** High-pass integration + adaptive hysteresis + $\pm 0.2\text{ s}$ snapping detects **11 candidate cycles** anchored at `TOP` (arms extended):
+   - Cycle `#1` starts cleanly at `7.68 s` and ends at `9.58 s` (`1.90 s`, gravity tilt `19.6°`).
+   - Cycle `#11` spans `27.56 s – 30.18 s` (the bar-racking motion).
+6. **Pass 2 ZUPT/ZPUT & Quality Control:**
+   - **Cycles `#1` to `#10` (Valid):** Reconstructed without high-pass distortion -> mean ROM `23.9 cm`, mean concentric velocity `0.189 m/s`, peak velocity `0.503 m/s`.
+   - **Cycle `#11` (Rejected):** Amplitude jumps to `80.1 cm` ($> 3.0 \times \tilde{A}$) and wrist gravity vector tilts by `65.0°` ($> 40^\circ$ edge limit) -> automatically rejected with `["amplitude_atypique", "angle_gravite_eleve"]`.
+
+<div align="center">
+  <img src="assets/docs/benchpress_continuous_diag.png" alt="Bench Press 4-panel continuous diagnostic" width="90%" />
+</div>
+
+*Reading the 4 panels: **(1)** Shock-robust `PC1` after adaptive trimming; **(2)** Weighted 3D `score_mouvement`, stillness threshold (green dashed), `v=0` anchors (green dots), and mid-rep extrema (grey crosses); **(3)** Pass 1 high-pass position (light blue) vs. exact Pass 2 ZPUT position (orange = valid, grey = rejected rack slam); **(4)** Temporary 50-point cycle shapes vs. median cycle (black = median, blue = valid, red dashed = rejected).*
 
 ---
 
@@ -139,39 +244,42 @@ Continuous recordings contain pre-roll stillness, setup movements, pauses, and p
 
 ### Continuous Pipeline Validation (8 Raw Untrimmed Recordings)
 
-All metrics below were produced by running `continuous_zupt.py` directly on raw, untrimmed recordings from `01_donnees_brutes_training/` using conservative cycle QC (no manual trimming):
+All metrics below were generated directly from raw, untrimmed recordings in `01_donnees_brutes_training/` with zero manual intervention:
 
-| Exercise | Sensor | Raw Dur. (s) | Adaptive Trim (s) | Valid / Total Reps | Avg Amp | Avg Conc. Vel. | Vel. Loss (%) | Rejected Cycles (Reason) |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| Exercise | Sensor | Raw Dur. (s) | Adaptive Trim (s) | Valid / Total | Avg ROM | Avg Conc. Vel. | Vel. Loss | Rejected Cycles (Reasons) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
 | **Squat** | `Acc` | 46.90 | 14.84 – 46.90 | **10 / 10** | 149.7 cm | 1.200 m/s | -73.6% | None |
 | **Benchpress** | `Acc` | 30.78 | 6.54 – 30.78 | **10 / 11** | 23.9 cm | 0.189 m/s | -7.5% | #11 (`amplitude_atypique`, `angle_gravite_eleve`) |
-| **Barbellrow** | `Acc` | 24.92 | 0.00 – 24.92 | **11 / 11** | 81.2 cm | 0.809 m/s | -39.4% | None |
+| **Barbellrow** | `Acc` | 24.92 | 0.00 – 24.92 | **10 / 10** | 86.6 cm | 0.845 m/s | +39.0% | None |
 | **Latpulldown** | `Acc` | 34.48 | 0.00 – 28.04 | **7 / 7** | 79.6 cm | 0.517 m/s | +21.7% | None (post-set slam trimmed) |
-| **Curlbiceps** | `Gyr` | 41.52 | 0.04 – 41.52 | **10 / 11** | 148.7 deg | 1.569 rad/s | -23.9% | #11 (`amplitude_atypique`, `angle_gravite_eleve`) |
+| **Curlbiceps** | `Gyr` | 41.52 | 0.04 – 41.52 | **10 / 10** | 148.7 deg | 1.569 rad/s | -23.9% | None |
 | **Lateralraise** | `Gyr` | 30.42 | 0.00 – 30.42 | **10 / 10** | 122.8 deg | 2.631 rad/s | +18.5% | None |
-| **Pecfly** | `Gyr` | 37.28 | 0.00 – 28.98 | **12 / 13** | 63.7 deg | 1.539 rad/s | +46.3% | #13 (`amplitude_atypique`) |
-| **Overheadtricepsextension** | `Gyr` | 30.22 | 0.00 – 30.22 | **8 / 11** | 61.1 deg | 1.220 rad/s | -18.5% | #1 & #11 (`angle_gravite_eleve`), #9 (`forme_inversee`) |
+| **Pecfly** | `Gyr` | 37.28 | 0.00 – 28.98 | **9 / 9** | 92.3 deg | 1.714 rad/s | +30.5% | None |
+| **Overheadtriceps** | `Gyr` | 30.22 | 0.00 – 30.22 | **8 / 11** | 61.1 deg | 1.220 rad/s | -18.5% | #1 & #11 (`angle_gravite_eleve`), #9 (`forme_inversee`) |
 
-> *Note:* Negative velocity-loss values indicate faster final reps compared to early reps; the sign convention follows `(v_first - v_last) / v_first`.
+> *Note:* Negative velocity-loss values indicate faster final reps than the opening rep ($\mathrm{VL} = (v_{\text{first}} - v_{\text{last}}) / v_{\text{first}}$). On an additional fatigued bicep-curl test (`Curlbiceps_20260729_132928_trimmed.csv`) containing near-failure sticking points, adaptive Pass 1 hysteresis + gravity-orientation anchoring recovered **`10 / 10`** complete reps (`159.4 deg`, `1.511 rad/s`, `VL = +14.0%`).
 
-### 4-Panel Diagnostic Plots
+### Additional Diagnostic Plots
 
-Each diagnostic image shows: **(1)** shock-robust `PC1` signal after adaptive trimming, **(2)** 3D weighted `score_mouvement` with stillness threshold (green dashed) and snapped `TOP` anchors (green dots), **(3)** Pass 1 high-pass position (light blue) vs. exact Pass 2 ZPUT position (orange = valid, grey = rejected), and **(4)** temporary 50-point resampled cycle shapes compared against the median cycle (black = median, blue = valid, red dashed = rejected).
-
-| Lat Pulldown — Untrimmed (7/7 valid, slam trimmed) | Bench Press — Untrimmed (10/11 valid, rack slam rejected) |
+| Lat Pulldown — Untrimmed (7/7 valid, post-set slam trimmed) | Squat — Untrimmed (10/10 valid, 14.8 s setup trimmed) |
 | :---: | :---: |
-| ![Lat Pulldown continuous diagnostic](assets/docs/latpulldown_continuous_diag.png) | ![Bench Press continuous diagnostic](assets/docs/benchpress_continuous_diag.png) |
-| **Squat — Untrimmed (10/10 valid, 14.8 s setup trimmed)** | **Bicep Curl — Untrimmed (`Gyr_PC1`, 10/11 valid)** |
-| ![Squat continuous diagnostic](assets/docs/squat_continuous_diag.png) | ![Curl Biceps continuous diagnostic](assets/docs/curlbiceps_continuous_diag.png) |
+| ![Lat Pulldown continuous diagnostic](assets/docs/latpulldown_continuous_diag.png) | ![Squat continuous diagnostic](assets/docs/squat_continuous_diag.png) |
+
+<div align="center">
+  <strong>Bicep Curl — Untrimmed (<code>Gyr_PC1</code>, 10/10 valid)</strong><br /><br />
+  <img src="assets/docs/curlbiceps_continuous_diag.png" alt="Curl Biceps continuous diagnostic" width="85%" />
+</div>
 
 ### Leak-Free 1D CNN Validation Summary
 
-From the saved execution of `server/serveur_pc/Data_pipeline/training_cnn.ipynb` on **67 completely unseen validation series** (`1,601` sliding windows, 16 classes):
+From the saved execution of [`training_cnn.ipynb`](server/serveur_pc/Data_pipeline/training_cnn.ipynb) on **67 completely unseen validation series** (`1,601` sliding windows, 16 classes):
 
-- **Window-level validation loss:** `0.6465`
-- **Window-level validation accuracy:** `94.13%`
-- **Series-level accuracy (mean softmax probability):** `64 / 67 (95.52%)`
-- **Series-level accuracy (majority vote):** `65 / 67 (97.01%)`
+| Metric | Value |
+| :--- | :---: |
+| **Window-level validation loss** | `0.6465` |
+| **Window-level validation accuracy** | `94.13%` |
+| **Series-level accuracy (mean softmax probability)** | `64 / 67 (95.52%)` |
+| **Series-level accuracy (majority vote)** | `65 / 67 (97.01%)` |
 
 ---
 
@@ -194,15 +302,15 @@ Trackwatch/
 │   ├── .env.example                  # Optional PostgreSQL DATABASE_URL template
 │   └── serveur_pc/
 │       ├── api/                      # FastAPI routes, SQLAlchemy models, ZPUT service
-│       ├── Data_pipeline/            # ML training pipeline (NO PCA): STAC, leak-free split, CNN notebook
+│       ├── Data_pipeline/            # ML training pipeline (no PCA): STAC, leak-free split, CNN notebook
 │       │   ├── 01_donnees_brutes_training/
 │       │   ├── 01bis_donnees_brutes_smart/
 │       │   ├── 02_donnees_traitees/
 │       │   ├── 03_donnees_trimmed/
 │       │   ├── 04_donnees_tensor_devinexo/
 │       │   └── 04bis_donnees_tensor_rognage/
-│       ├── Radar_chart/              # Legacy offline biomechanics (PCA at step 3: 03_data_STAC -> 04_data_ACP)
-│       └── continuous_pipeline/      # Post-session continuous engine (adaptive trim, robust PCA, QC, ZUPT/ZPUT)
+│       ├── Radar_chart/              # Legacy offline biomechanics (PCA at step 3)
+│       └── continuous_pipeline/      # Post-session continuous engine (trim, robust PCA, QC, ZUPT/ZPUT)
 │           ├── continuous_config.py
 │           ├── continuous_zupt.py
 │           ├── run_continuous_batch.py
@@ -226,28 +334,28 @@ git clone git@github.com:AdamBo-cs/TrackWatch.git
 cd TrackWatch
 ```
 
-### 2. Backend Setup and Launch
+### 2. Launch the Backend API
 
 ```bash
 pip install -r server/requirements.txt
 python run_server.py
 ```
 
-The API listens on `http://0.0.0.0:8000` with interactive Swagger documentation at `http://localhost:8000/docs`.
+The API runs on `http://0.0.0.0:8000` with interactive Swagger docs at `http://localhost:8000/docs`.
 
 ### 3. Run the Continuous Post-Session Pipeline (CLI)
 
 From `server/serveur_pc/continuous_pipeline/`:
 
 ```bash
-# Process all CSVs uploaded to 01_continuous_raw/
+# Process all uploaded CSVs in 01_continuous_raw/
 python run_continuous_batch.py
 
-# Process a single raw file and generate a 4-panel diagnostic PNG
+# Process a single raw file and generate its 4-panel diagnostic PNG
 python run_continuous_batch.py --input ../Data_pipeline/01_donnees_brutes_training/Benchpress_20260801_114610.csv --plot
 ```
 
-### 4. Frontend Setup and Launch
+### 4. Launch the Frontend Dashboard
 
 ```bash
 cd frontend
@@ -257,9 +365,9 @@ npm run dev
 
 The web app runs at `http://localhost:5173`.
 
-### 5. Wear OS Configuration and Installation (Wireless ADB)
+### 5. Configure & Install on Wear OS (Wireless ADB)
 
-1. Find your PC's local IPv4 address (`ipconfig` on Windows) and update `SERVER_IP` in both:
+1. Find your PC's local IPv4 address (`ipconfig` on Windows) and update `SERVER_IP` in:
    - `android_app/app/src/main/java/com/example/trackwatch/presentation/GestionFichiersActivity.kt` (single-set sync)
    - `android_app/app/src/main/java/com/example/trackwatch/presentation/continuous/ContinuousModeActivity.kt` (continuous sync)
 2. Build the debug APK locally in Android Studio (`android_app/`).
@@ -273,28 +381,24 @@ adb install android_app/app/build/outputs/apk/debug/app-debug.apk
 
 ---
 
-## Roadmap
+## Research Direction & Roadmap
 
-- [x] **Wear OS Sensing & Edge Inference**
-  - Dual single-set capture: Local mode (raw CSV) and Smart mode (on-device TFLite 1D CNN + weight/rep picker)
-  - 50 Hz IMU recording and Wi-Fi HTTP synchronization
-- [x] **Continuous Full-Session Mode (Watch + Post-Session PC Pipeline)**
-  - `ForegroundService` (`health` + `WakeLock`), 8 s pre-roll buffer, energy/NN hysteresis (`IDLE <-> RECORDING`), optional heart rate (`SensorType=21`), and `POST /api/upload/continuous`
-  - Adaptive smoothed trimming, shock-robust PCA, anchor-free Pass 1 (`0.2 Hz` HP), `score_mouvement` snapping, boundary tightening, conservative cycle QC, exact Pass 2 ZUPT/ZPUT, and 4-panel diagnostic PNG generation
-- [x] **DSP & Leak-Free ML Pipeline**
-  - 50 Hz resampling, 4th-order Butterworth filtering, and STAC interactive trimming with `Nothing` class generation
-  - Series-level stratified 80/20 split (67 unseen validation series) and per-series validation histograms
-- [x] **Backend API & WebApp Foundation**
-  - FastAPI + SQLAlchemy backend (SQLite / PostgreSQL) with single-set and continuous endpoints
-  - React `History` dashboard with Focus State velocity curves
-- [ ] **Neural Architecture Benchmarking, Auto-Trimming & Calibration**
-  - Compare compact `BatchNormalization` + `GlobalAveragePooling1D` CNN (~46k params), 1D ResNet, TCN, CNN-LSTM/BiGRU, and lightweight Time-Series Transformers on unseen series
-  - Train a neural-network-based automatic set trimmer on 1 s windows (`data_03_04bis.py`)
-  - Align `APPLY_BUTTERWORTH_FILTER` on Wear OS with re-exported filtered TFLite models and add augmentation/calibration
-- [ ] **State-Space Performance Prediction & Optimal Control**
-  - Design a Kalman / Extended Kalman Filter estimating latent fitness, fatigue, and readiness from kinematic KPIs
-  - Implement a receding-horizon Model Predictive Controller (MPC) for constraint-aware load prescription
-- [ ] **System Unification, Wear OS Verification & Real-Time Edge Counting**
-  - Compile and field-test the `continuous/` Android module on device across a full 1-hour session (battery, memory, HR)
-  - Unify Smart CSV and continuous JSON ingestion in `api/services.py` and the SQLAlchemy DB
-  - Port real-time repetition counting (`findpeaksv1.py`) to Kotlin and complete the remaining frontend views
+### Completed Milestones
+
+- [x] **Wear OS Sensing & Edge Inference:** Local CSV capture, Smart mode (16-class TFLite 1D CNN + load/rep picker), and Wi-Fi sync.
+- [x] **Continuous Full-Session Mode & Neural Auto-Trimming:** `ForegroundService` (`health` + `WakeLock`), 8 s pre-roll buffer, energy/NN hysteresis, optional heart rate (`SensorType=21`), beep/vibration + quick exercise/weight confirmation screen, `WorkManager` HTTPS sync (`X-API-Key`), `TrimmerCNN1D` (IoU `0.915` / Recall `0.982` on 41 unseen series), and the 7-stage ZUPT/ZPUT engine.
+- [x] **Leak-Free ML Pipeline:** 50 Hz resampling, Butterworth filtering, STAC interactive trimming, series-level stratified 80/20 splits (67 unseen classification series, 41 unseen trimming series), and per-series validation histograms.
+- [x] **Backend API & Full 5-Tab WebApp:** FastAPI + SQLAlchemy backend (SQLite / PostgreSQL, `/api/health`, `X-API-Key`, ngrok HTTPS tunnel) serving the built React 19 + Recharts WebApp directly (`Training` with 3-view muscle fatigue map, session-grouped `History` with multi-set ZPUT overlays, `AI Coach`, `Le Labo`, `Profile`).
+
+### Upcoming Research & Engineering Goals
+
+- [ ] **Neural Architecture Benchmarking & Calibration**
+  - Benchmark compact `BatchNormalization` + `GlobalAveragePooling1D` CNNs (~46k params), **1D ResNet / InceptionTime**, **TCN**, **CNN-LSTM / BiGRU**, and lightweight **Time-Series Transformers** on the leak-free series split (comparing `val_loss`, series F1, calibration, and TFLite latency).
+  - Add IMU data augmentation, probability calibration (class weights, L2 decay, label smoothing), and re-align `APPLY_BUTTERWORTH_FILTER` on Wear OS with newly exported filtered TFLite models.
+- [ ] **State-Space Performance Forecasting & Optimal Control (Kalman Filter + MPC)**
+  - **Kalman / Extended Kalman Filter:** Track latent athlete fitness, acute/chronic fatigue, and neuromuscular readiness with uncertainty estimates by fusing session KPIs (concentric velocity, velocity loss, ROM, `PC3` stability, volume load).
+  - **Model Predictive Control (MPC):** Use the filtered state-space dynamics inside a receding-horizon controller to prescribe optimal intensity, volume, and recovery while enforcing hard fatigue and velocity-loss constraints.
+- [ ] **System Unification, On-Device Verification & Real-Time Edge Counting**
+  - Compile and field-test the `continuous/` and `sync/` Android modules across a full 1-hour workout (battery, memory, heart rate, weight confirmation, auto-sync).
+  - Unify Smart CSV and continuous JSON ingestion in `api/services.py` and the SQLAlchemy database.
+  - Port real-time repetition counting (`findpeaksv1.py`) to Kotlin.

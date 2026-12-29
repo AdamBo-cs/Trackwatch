@@ -1,0 +1,1415 @@
+[
+  {
+    "series_id": 0,
+    "stem": "Barbellrow_20260718_151903",
+    "exercise": "Barbellrow",
+    "duration_s": 28.74,
+    "gt_start_s": 7.06,
+    "gt_end_s": 26.68,
+    "n_windows": 139
+  },
+  {
+    "series_id": 1,
+    "stem": "Barbellrow_20260718_152054",
+    "exercise": "Barbellrow",
+    "duration_s": 33.42,
+    "gt_start_s": 5.6,
+    "gt_end_s": 31.7,
+    "n_windows": 163
+  },
+  {
+    "series_id": 2,
+    "stem": "Barbellrow_20260718_152327",
+    "exercise": "Barbellrow",
+    "duration_s": 33.2,
+    "gt_start_s": 7.4,
+    "gt_end_s": 30.88,
+    "n_windows": 162
+  },
+  {
+    "series_id": 3,
+    "stem": "Barbellrow_20260718_152657",
+    "exercise": "Barbellrow",
+    "duration_s": 34.68,
+    "gt_start_s": 6.4,
+    "gt_end_s": 32.64,
+    "n_windows": 169
+  },
+  {
+    "series_id": 4,
+    "stem": "Barbellrow_20260718_153009",
+    "exercise": "Barbellrow",
+    "duration_s": 32.5,
+    "gt_start_s": 5.3,
+    "gt_end_s": 29.96,
+    "n_windows": 158
+  },
+  {
+    "series_id": 5,
+    "stem": "Barbellrow_20260725_132229",
+    "exercise": "Barbellrow",
+    "duration_s": 34.04,
+    "gt_start_s": 7.6,
+    "gt_end_s": 31.56,
+    "n_windows": 166
+  },
+  {
+    "series_id": 6,
+    "stem": "Barbellrow_20260725_132535",
+    "exercise": "Barbellrow",
+    "duration_s": 38.64,
+    "gt_start_s": 8.28,
+    "gt_end_s": 36.92,
+    "n_windows": 189
+  },
+  {
+    "series_id": 7,
+    "stem": "Barbellrow_20260725_132931",
+    "exercise": "Barbellrow",
+    "duration_s": 36.34,
+    "gt_start_s": 6.2,
+    "gt_end_s": 34.54,
+    "n_windows": 177
+  },
+  {
+    "series_id": 8,
+    "stem": "Barbellrow_20260725_133306",
+    "exercise": "Barbellrow",
+    "duration_s": 31.44,
+    "gt_start_s": 5.42,
+    "gt_end_s": 28.96,
+    "n_windows": 153
+  },
+  {
+    "series_id": 9,
+    "stem": "Barbellrow_20260729_134148",
+    "exercise": "Barbellrow",
+    "duration_s": 29.88,
+    "gt_start_s": 3.84,
+    "gt_end_s": 28.34,
+    "n_windows": 145
+  },
+  {
+    "series_id": 10,
+    "stem": "Barbellrow_20260729_134530",
+    "exercise": "Barbellrow",
+    "duration_s": 30.58,
+    "gt_start_s": 3.2,
+    "gt_end_s": 25.4,
+    "n_windows": 148
+  },
+  {
+    "series_id": 11,
+    "stem": "Barbellrow_20260729_134906",
+    "exercise": "Barbellrow",
+    "duration_s": 24.94,
+    "gt_start_s": 1.9,
+    "gt_end_s": 23.36,
+    "n_windows": 120
+  },
+  {
+    "series_id": 12,
+    "stem": "Barbellrow_20260801_122957",
+    "exercise": "Barbellrow",
+    "duration_s": 37.34,
+    "gt_start_s": 1.72,
+    "gt_end_s": 35.78,
+    "n_windows": 182
+  },
+  {
+    "series_id": 13,
+    "stem": "Barbellrow_20260801_123247",
+    "exercise": "Barbellrow",
+    "duration_s": 40.28,
+    "gt_start_s": 2.6,
+    "gt_end_s": 38.48,
+    "n_windows": 197
+  },
+  {
+    "series_id": 14,
+    "stem": "Barbellrow_20260806_112912",
+    "exercise": "Barbellrow",
+    "duration_s": 34.2,
+    "gt_start_s": 4.6,
+    "gt_end_s": 32.72,
+    "n_windows": 167
+  },
+  {
+    "series_id": 15,
+    "stem": "Barbellrow_20260806_113752",
+    "exercise": "Barbellrow",
+    "duration_s": 31.82,
+    "gt_start_s": 2.86,
+    "gt_end_s": 30.82,
+    "n_windows": 155
+  },
+  {
+    "series_id": 16,
+    "stem": "Barbellrow_20260806_114020",
+    "exercise": "Barbellrow",
+    "duration_s": 34.3,
+    "gt_start_s": 3.4,
+    "gt_end_s": 33.1,
+    "n_windows": 167
+  },
+  {
+    "series_id": 17,
+    "stem": "Barbellrow_20260806_123735",
+    "exercise": "Barbellrow",
+    "duration_s": 37.7,
+    "gt_start_s": 1.94,
+    "gt_end_s": 36.66,
+    "n_windows": 184
+  },
+  {
+    "series_id": 18,
+    "stem": "Barbellrow_20260806_124330",
+    "exercise": "Barbellrow",
+    "duration_s": 148.96,
+    "gt_start_s": 1.6,
+    "gt_end_s": 29.64,
+    "n_windows": 740
+  },
+  {
+    "series_id": 19,
+    "stem": "Benchpress_20260717_103828",
+    "exercise": "Benchpress",
+    "duration_s": 24.02,
+    "gt_start_s": 7.66,
+    "gt_end_s": 21.56,
+    "n_windows": 116
+  },
+  {
+    "series_id": 20,
+    "stem": "Benchpress_20260717_104117",
+    "exercise": "Benchpress",
+    "duration_s": 36.74,
+    "gt_start_s": 8.56,
+    "gt_end_s": 33.68,
+    "n_windows": 179
+  },
+  {
+    "series_id": 21,
+    "stem": "Benchpress_20260717_104506",
+    "exercise": "Benchpress",
+    "duration_s": 42.04,
+    "gt_start_s": 8.04,
+    "gt_end_s": 37.74,
+    "n_windows": 206
+  },
+  {
+    "series_id": 22,
+    "stem": "Benchpress_20260717_104921",
+    "exercise": "Benchpress",
+    "duration_s": 39.06,
+    "gt_start_s": 6.58,
+    "gt_end_s": 33.98,
+    "n_windows": 191
+  },
+  {
+    "series_id": 23,
+    "stem": "Benchpress_20260717_105437",
+    "exercise": "Benchpress",
+    "duration_s": 38.98,
+    "gt_start_s": 9.88,
+    "gt_end_s": 34.58,
+    "n_windows": 190
+  },
+  {
+    "series_id": 24,
+    "stem": "Benchpress_20260721_192940",
+    "exercise": "Benchpress",
+    "duration_s": 54.36,
+    "gt_start_s": 19.62,
+    "gt_end_s": 51.24,
+    "n_windows": 267
+  },
+  {
+    "series_id": 25,
+    "stem": "Benchpress_20260721_193336",
+    "exercise": "Benchpress",
+    "duration_s": 45.62,
+    "gt_start_s": 18.68,
+    "gt_end_s": 42.08,
+    "n_windows": 224
+  },
+  {
+    "series_id": 26,
+    "stem": "Benchpress_20260801_115102",
+    "exercise": "Benchpress",
+    "duration_s": 38.24,
+    "gt_start_s": 15.8,
+    "gt_end_s": 34.64,
+    "n_windows": 187
+  },
+  {
+    "series_id": 27,
+    "stem": "Benchpress_20260801_115640",
+    "exercise": "Benchpress",
+    "duration_s": 45.96,
+    "gt_start_s": 13.16,
+    "gt_end_s": 42.38,
+    "n_windows": 225
+  },
+  {
+    "series_id": 28,
+    "stem": "Benchpress_20260801_120258",
+    "exercise": "Benchpress",
+    "duration_s": 50.22,
+    "gt_start_s": 10.3,
+    "gt_end_s": 44.5,
+    "n_windows": 247
+  },
+  {
+    "series_id": 29,
+    "stem": "Benchpress_20260804_163653",
+    "exercise": "Benchpress",
+    "duration_s": 24.9,
+    "gt_start_s": 5.08,
+    "gt_end_s": 22.14,
+    "n_windows": 120
+  },
+  {
+    "series_id": 30,
+    "stem": "Benchpress_20260804_164022",
+    "exercise": "Benchpress",
+    "duration_s": 25.36,
+    "gt_start_s": 4.78,
+    "gt_end_s": 22.44,
+    "n_windows": 122
+  },
+  {
+    "series_id": 31,
+    "stem": "Benchpress_20260804_164332",
+    "exercise": "Benchpress",
+    "duration_s": 39.62,
+    "gt_start_s": 13.0,
+    "gt_end_s": 34.82,
+    "n_windows": 194
+  },
+  {
+    "series_id": 32,
+    "stem": "Benchpress_20260804_164822",
+    "exercise": "Benchpress",
+    "duration_s": 42.14,
+    "gt_start_s": 14.56,
+    "gt_end_s": 37.7,
+    "n_windows": 206
+  },
+  {
+    "series_id": 33,
+    "stem": "Benchpress_20260808_131848",
+    "exercise": "Benchpress",
+    "duration_s": 35.1,
+    "gt_start_s": 12.8,
+    "gt_end_s": 32.6,
+    "n_windows": 171
+  },
+  {
+    "series_id": 34,
+    "stem": "Curlbiceps_20260722_141438",
+    "exercise": "Curlbiceps",
+    "duration_s": 42.02,
+    "gt_start_s": 5.04,
+    "gt_end_s": 37.46,
+    "n_windows": 206
+  },
+  {
+    "series_id": 35,
+    "stem": "Curlbiceps_20260722_141805",
+    "exercise": "Curlbiceps",
+    "duration_s": 50.24,
+    "gt_start_s": 4.94,
+    "gt_end_s": 48.28,
+    "n_windows": 247
+  },
+  {
+    "series_id": 36,
+    "stem": "Curlbiceps_20260722_142223",
+    "exercise": "Curlbiceps",
+    "duration_s": 30.76,
+    "gt_start_s": 6.32,
+    "gt_end_s": 28.64,
+    "n_windows": 149
+  },
+  {
+    "series_id": 37,
+    "stem": "Curlbiceps_20260722_142616",
+    "exercise": "Curlbiceps",
+    "duration_s": 29.16,
+    "gt_start_s": 3.8,
+    "gt_end_s": 24.54,
+    "n_windows": 141
+  },
+  {
+    "series_id": 38,
+    "stem": "Curlbiceps_20260725_133742",
+    "exercise": "Curlbiceps",
+    "duration_s": 35.08,
+    "gt_start_s": 4.46,
+    "gt_end_s": 33.92,
+    "n_windows": 171
+  },
+  {
+    "series_id": 39,
+    "stem": "Curlbiceps_20260725_134127",
+    "exercise": "Curlbiceps",
+    "duration_s": 26.88,
+    "gt_start_s": 2.8,
+    "gt_end_s": 25.6,
+    "n_windows": 130
+  },
+  {
+    "series_id": 40,
+    "stem": "Curlbiceps_20260725_134501",
+    "exercise": "Curlbiceps",
+    "duration_s": 27.94,
+    "gt_start_s": 3.6,
+    "gt_end_s": 26.9,
+    "n_windows": 135
+  },
+  {
+    "series_id": 41,
+    "stem": "Curlbiceps_20260729_132554",
+    "exercise": "Curlbiceps",
+    "duration_s": 39.3,
+    "gt_start_s": 1.82,
+    "gt_end_s": 36.72,
+    "n_windows": 192
+  },
+  {
+    "series_id": 42,
+    "stem": "Curlbiceps_20260729_132928",
+    "exercise": "Curlbiceps",
+    "duration_s": 45.32,
+    "gt_start_s": 0.62,
+    "gt_end_s": 39.98,
+    "n_windows": 222
+  },
+  {
+    "series_id": 43,
+    "stem": "Curlbiceps_20260729_133640",
+    "exercise": "Curlbiceps",
+    "duration_s": 43.96,
+    "gt_start_s": 1.82,
+    "gt_end_s": 36.16,
+    "n_windows": 215
+  },
+  {
+    "series_id": 44,
+    "stem": "Curlbiceps_20260729_135528",
+    "exercise": "Curlbiceps",
+    "duration_s": 49.98,
+    "gt_start_s": 3.56,
+    "gt_end_s": 44.26,
+    "n_windows": 245
+  },
+  {
+    "series_id": 45,
+    "stem": "Curlbiceps_20260801_124609",
+    "exercise": "Curlbiceps",
+    "duration_s": 41.08,
+    "gt_start_s": 0.5,
+    "gt_end_s": 39.02,
+    "n_windows": 201
+  },
+  {
+    "series_id": 46,
+    "stem": "Curlbiceps_20260801_124943",
+    "exercise": "Curlbiceps",
+    "duration_s": 43.14,
+    "gt_start_s": 2.7,
+    "gt_end_s": 39.24,
+    "n_windows": 211
+  },
+  {
+    "series_id": 47,
+    "stem": "Curlbiceps_20260801_125414",
+    "exercise": "Curlbiceps",
+    "duration_s": 47.24,
+    "gt_start_s": 1.7,
+    "gt_end_s": 43.06,
+    "n_windows": 232
+  },
+  {
+    "series_id": 48,
+    "stem": "Curlbiceps_20260806_121930",
+    "exercise": "Curlbiceps",
+    "duration_s": 41.2,
+    "gt_start_s": 1.1,
+    "gt_end_s": 36.5,
+    "n_windows": 202
+  },
+  {
+    "series_id": 49,
+    "stem": "Curlbiceps_20260806_122723",
+    "exercise": "Curlbiceps",
+    "duration_s": 63.32,
+    "gt_start_s": 1.2,
+    "gt_end_s": 58.72,
+    "n_windows": 312
+  },
+  {
+    "series_id": 50,
+    "stem": "Curlbiceps_20260806_123244",
+    "exercise": "Curlbiceps",
+    "duration_s": 54.98,
+    "gt_start_s": 1.5,
+    "gt_end_s": 51.2,
+    "n_windows": 270
+  },
+  {
+    "series_id": 51,
+    "stem": "Curlbiceps_20260806_125409",
+    "exercise": "Curlbiceps",
+    "duration_s": 26.22,
+    "gt_start_s": 2.8,
+    "gt_end_s": 24.9,
+    "n_windows": 127
+  },
+  {
+    "series_id": 52,
+    "stem": "Curlbiceps_20260806_125700",
+    "exercise": "Curlbiceps",
+    "duration_s": 33.96,
+    "gt_start_s": 3.06,
+    "gt_end_s": 33.3,
+    "n_windows": 165
+  },
+  {
+    "series_id": 53,
+    "stem": "Curlbiceps_20260806_130015",
+    "exercise": "Curlbiceps",
+    "duration_s": 35.76,
+    "gt_start_s": 1.28,
+    "gt_end_s": 34.94,
+    "n_windows": 174
+  },
+  {
+    "series_id": 54,
+    "stem": "Curlbiceps_20260808_143024",
+    "exercise": "Curlbiceps",
+    "duration_s": 42.38,
+    "gt_start_s": 1.08,
+    "gt_end_s": 40.74,
+    "n_windows": 207
+  },
+  {
+    "series_id": 55,
+    "stem": "Curlbiceps_20260808_143226",
+    "exercise": "Curlbiceps",
+    "duration_s": 39.5,
+    "gt_start_s": 1.32,
+    "gt_end_s": 37.88,
+    "n_windows": 193
+  },
+  {
+    "series_id": 56,
+    "stem": "Hipthrust_20260807_205045",
+    "exercise": "Hipthrust",
+    "duration_s": 23.24,
+    "gt_start_s": 0.42,
+    "gt_end_s": 22.7,
+    "n_windows": 112
+  },
+  {
+    "series_id": 57,
+    "stem": "Hipthrust_20260807_205433",
+    "exercise": "Hipthrust",
+    "duration_s": 29.92,
+    "gt_start_s": 0.5,
+    "gt_end_s": 19.94,
+    "n_windows": 145
+  },
+  {
+    "series_id": 58,
+    "stem": "Hipthrust_20260807_205849",
+    "exercise": "Hipthrust",
+    "duration_s": 27.42,
+    "gt_start_s": 0.32,
+    "gt_end_s": 24.46,
+    "n_windows": 133
+  },
+  {
+    "series_id": 59,
+    "stem": "Inclinedbenchpress_20260725_125350",
+    "exercise": "Inclinedbenchpress",
+    "duration_s": 46.78,
+    "gt_start_s": 15.2,
+    "gt_end_s": 43.16,
+    "n_windows": 229
+  },
+  {
+    "series_id": 60,
+    "stem": "Inclinedbenchpress_20260725_125851",
+    "exercise": "Inclinedbenchpress",
+    "duration_s": 52.36,
+    "gt_start_s": 17.86,
+    "gt_end_s": 47.68,
+    "n_windows": 257
+  },
+  {
+    "series_id": 61,
+    "stem": "Inclinedbenchpress_20260725_130448",
+    "exercise": "Inclinedbenchpress",
+    "duration_s": 78.38,
+    "gt_start_s": 30.94,
+    "gt_end_s": 62.42,
+    "n_windows": 387
+  },
+  {
+    "series_id": 62,
+    "stem": "Lateralraise_20260717_113513",
+    "exercise": "Lateralraise",
+    "duration_s": 20.6,
+    "gt_start_s": 0.84,
+    "gt_end_s": 19.52,
+    "n_windows": 99
+  },
+  {
+    "series_id": 63,
+    "stem": "Lateralraise_20260717_113847",
+    "exercise": "Lateralraise",
+    "duration_s": 20.6,
+    "gt_start_s": 0.36,
+    "gt_end_s": 20.0,
+    "n_windows": 99
+  },
+  {
+    "series_id": 64,
+    "stem": "Lateralraise_20260728_194916",
+    "exercise": "Lateralraise",
+    "duration_s": 20.62,
+    "gt_start_s": 0.22,
+    "gt_end_s": 20.1,
+    "n_windows": 99
+  },
+  {
+    "series_id": 65,
+    "stem": "Lateralraise_20260728_195944",
+    "exercise": "Lateralraise",
+    "duration_s": 28.6,
+    "gt_start_s": 1.62,
+    "gt_end_s": 28.0,
+    "n_windows": 139
+  },
+  {
+    "series_id": 66,
+    "stem": "Lateralraise_20260728_200450",
+    "exercise": "Lateralraise",
+    "duration_s": 25.7,
+    "gt_start_s": 1.04,
+    "gt_end_s": 24.84,
+    "n_windows": 124
+  },
+  {
+    "series_id": 67,
+    "stem": "Lateralraise_20260804_175412",
+    "exercise": "Lateralraise",
+    "duration_s": 30.44,
+    "gt_start_s": 1.56,
+    "gt_end_s": 29.66,
+    "n_windows": 148
+  },
+  {
+    "series_id": 68,
+    "stem": "Lateralraise_20260804_180302",
+    "exercise": "Lateralraise",
+    "duration_s": 26.84,
+    "gt_start_s": 1.36,
+    "gt_end_s": 26.78,
+    "n_windows": 130
+  },
+  {
+    "series_id": 69,
+    "stem": "Lateralraise_20260804_180830",
+    "exercise": "Lateralraise",
+    "duration_s": 29.54,
+    "gt_start_s": 0.5,
+    "gt_end_s": 29.44,
+    "n_windows": 143
+  },
+  {
+    "series_id": 70,
+    "stem": "Lateralraise_20260808_141819",
+    "exercise": "Lateralraise",
+    "duration_s": 37.6,
+    "gt_start_s": 1.5,
+    "gt_end_s": 37.4,
+    "n_windows": 184
+  },
+  {
+    "series_id": 71,
+    "stem": "Lateralraise_20260808_142530",
+    "exercise": "Lateralraise",
+    "duration_s": 33.42,
+    "gt_start_s": 1.72,
+    "gt_end_s": 32.2,
+    "n_windows": 163
+  },
+  {
+    "series_id": 72,
+    "stem": "Latpulldown_20260718_153751",
+    "exercise": "Latpulldown",
+    "duration_s": 43.12,
+    "gt_start_s": 6.22,
+    "gt_end_s": 35.86,
+    "n_windows": 211
+  },
+  {
+    "series_id": 73,
+    "stem": "Latpulldown_20260718_154130",
+    "exercise": "Latpulldown",
+    "duration_s": 39.74,
+    "gt_start_s": 5.68,
+    "gt_end_s": 32.78,
+    "n_windows": 194
+  },
+  {
+    "series_id": 74,
+    "stem": "Latpulldown_20260718_154449",
+    "exercise": "Latpulldown",
+    "duration_s": 43.38,
+    "gt_start_s": 6.14,
+    "gt_end_s": 36.94,
+    "n_windows": 212
+  },
+  {
+    "series_id": 75,
+    "stem": "Latpulldown_20260722_133021",
+    "exercise": "Latpulldown",
+    "duration_s": 42.14,
+    "gt_start_s": 7.46,
+    "gt_end_s": 38.4,
+    "n_windows": 206
+  },
+  {
+    "series_id": 76,
+    "stem": "Latpulldown_20260722_133258",
+    "exercise": "Latpulldown",
+    "duration_s": 47.96,
+    "gt_start_s": 7.68,
+    "gt_end_s": 37.9,
+    "n_windows": 235
+  },
+  {
+    "series_id": 77,
+    "stem": "Latpulldown_20260722_133623",
+    "exercise": "Latpulldown",
+    "duration_s": 42.42,
+    "gt_start_s": 7.14,
+    "gt_end_s": 34.38,
+    "n_windows": 208
+  },
+  {
+    "series_id": 78,
+    "stem": "Latpulldown_20260722_134010",
+    "exercise": "Latpulldown",
+    "duration_s": 48.84,
+    "gt_start_s": 7.44,
+    "gt_end_s": 39.16,
+    "n_windows": 240
+  },
+  {
+    "series_id": 79,
+    "stem": "Latpulldown_20260725_130910",
+    "exercise": "Latpulldown",
+    "duration_s": 43.58,
+    "gt_start_s": 5.8,
+    "gt_end_s": 37.06,
+    "n_windows": 213
+  },
+  {
+    "series_id": 80,
+    "stem": "Latpulldown_20260725_131230",
+    "exercise": "Latpulldown",
+    "duration_s": 44.3,
+    "gt_start_s": 6.02,
+    "gt_end_s": 36.78,
+    "n_windows": 217
+  },
+  {
+    "series_id": 81,
+    "stem": "Latpulldown_20260725_131959",
+    "exercise": "Latpulldown",
+    "duration_s": 34.12,
+    "gt_start_s": 3.52,
+    "gt_end_s": 29.56,
+    "n_windows": 166
+  },
+  {
+    "series_id": 82,
+    "stem": "Latpulldown_20260729_124924",
+    "exercise": "Latpulldown",
+    "duration_s": 34.5,
+    "gt_start_s": 0.14,
+    "gt_end_s": 30.6,
+    "n_windows": 168
+  },
+  {
+    "series_id": 83,
+    "stem": "Latpulldown_20260729_125245",
+    "exercise": "Latpulldown",
+    "duration_s": 36.74,
+    "gt_start_s": 2.2,
+    "gt_end_s": 30.94,
+    "n_windows": 179
+  },
+  {
+    "series_id": 84,
+    "stem": "Latpulldown_20260729_125553",
+    "exercise": "Latpulldown",
+    "duration_s": 38.6,
+    "gt_start_s": 4.1,
+    "gt_end_s": 24.82,
+    "n_windows": 189
+  },
+  {
+    "series_id": 85,
+    "stem": "Latpulldown_20260729_125954",
+    "exercise": "Latpulldown",
+    "duration_s": 35.28,
+    "gt_start_s": 2.36,
+    "gt_end_s": 24.18,
+    "n_windows": 172
+  },
+  {
+    "series_id": 86,
+    "stem": "Latpulldown_20260729_130206",
+    "exercise": "Latpulldown",
+    "duration_s": 32.8,
+    "gt_start_s": 2.54,
+    "gt_end_s": 16.58,
+    "n_windows": 160
+  },
+  {
+    "series_id": 87,
+    "stem": "Latpulldown_20260806_114216",
+    "exercise": "Latpulldown",
+    "duration_s": 38.1,
+    "gt_start_s": 2.84,
+    "gt_end_s": 36.3,
+    "n_windows": 186
+  },
+  {
+    "series_id": 88,
+    "stem": "Latpulldown_20260806_115210",
+    "exercise": "Latpulldown",
+    "duration_s": 49.86,
+    "gt_start_s": 2.56,
+    "gt_end_s": 47.14,
+    "n_windows": 245
+  },
+  {
+    "series_id": 89,
+    "stem": "Latpulldown_20260806_115706",
+    "exercise": "Latpulldown",
+    "duration_s": 45.4,
+    "gt_start_s": 1.7,
+    "gt_end_s": 42.64,
+    "n_windows": 223
+  },
+  {
+    "series_id": 90,
+    "stem": "Latpulldown_20260808_140937",
+    "exercise": "Latpulldown",
+    "duration_s": 42.04,
+    "gt_start_s": 1.72,
+    "gt_end_s": 32.88,
+    "n_windows": 206
+  },
+  {
+    "series_id": 91,
+    "stem": "Latpulldown_20260808_141423",
+    "exercise": "Latpulldown",
+    "duration_s": 45.86,
+    "gt_start_s": 1.72,
+    "gt_end_s": 39.94,
+    "n_windows": 225
+  },
+  {
+    "series_id": 92,
+    "stem": "Militarypress_20260717_111445",
+    "exercise": "Militarypress",
+    "duration_s": 46.82,
+    "gt_start_s": 11.4,
+    "gt_end_s": 38.76,
+    "n_windows": 230
+  },
+  {
+    "series_id": 93,
+    "stem": "Militarypress_20260717_111918",
+    "exercise": "Militarypress",
+    "duration_s": 43.76,
+    "gt_start_s": 10.26,
+    "gt_end_s": 33.08,
+    "n_windows": 214
+  },
+  {
+    "series_id": 94,
+    "stem": "Militarypress_20260721_200220",
+    "exercise": "Militarypress",
+    "duration_s": 38.52,
+    "gt_start_s": 7.86,
+    "gt_end_s": 32.16,
+    "n_windows": 188
+  },
+  {
+    "series_id": 95,
+    "stem": "Militarypress_20260721_201548",
+    "exercise": "Militarypress",
+    "duration_s": 60.78,
+    "gt_start_s": 12.98,
+    "gt_end_s": 29.16,
+    "n_windows": 299
+  },
+  {
+    "series_id": 96,
+    "stem": "Militarypress_20260728_201622",
+    "exercise": "Militarypress",
+    "duration_s": 29.04,
+    "gt_start_s": 0.08,
+    "gt_end_s": 27.0,
+    "n_windows": 141
+  },
+  {
+    "series_id": 97,
+    "stem": "Militarypress_20260728_201923",
+    "exercise": "Militarypress",
+    "duration_s": 31.36,
+    "gt_start_s": 0.5,
+    "gt_end_s": 30.02,
+    "n_windows": 152
+  },
+  {
+    "series_id": 98,
+    "stem": "Militarypress_20260728_202217",
+    "exercise": "Militarypress",
+    "duration_s": 31.96,
+    "gt_start_s": 1.5,
+    "gt_end_s": 30.8,
+    "n_windows": 155
+  },
+  {
+    "series_id": 99,
+    "stem": "Militarypress_20260804_173824",
+    "exercise": "Militarypress",
+    "duration_s": 29.32,
+    "gt_start_s": 3.84,
+    "gt_end_s": 28.4,
+    "n_windows": 142
+  },
+  {
+    "series_id": 100,
+    "stem": "Militarypress_20260804_174318",
+    "exercise": "Militarypress",
+    "duration_s": 28.56,
+    "gt_start_s": 2.2,
+    "gt_end_s": 25.08,
+    "n_windows": 138
+  },
+  {
+    "series_id": 101,
+    "stem": "Militarypress_20260804_174800",
+    "exercise": "Militarypress",
+    "duration_s": 31.74,
+    "gt_start_s": 2.9,
+    "gt_end_s": 30.18,
+    "n_windows": 154
+  },
+  {
+    "series_id": 102,
+    "stem": "Onearmdumbellrow_20260722_140134",
+    "exercise": "Onearmdumbellrow",
+    "duration_s": 28.44,
+    "gt_start_s": 4.3,
+    "gt_end_s": 25.32,
+    "n_windows": 138
+  },
+  {
+    "series_id": 103,
+    "stem": "Onearmdumbellrow_20260722_140538",
+    "exercise": "Onearmdumbellrow",
+    "duration_s": 37.98,
+    "gt_start_s": 7.72,
+    "gt_end_s": 33.66,
+    "n_windows": 185
+  },
+  {
+    "series_id": 104,
+    "stem": "Overheadtricepsextension_20260728_200727",
+    "exercise": "Overheadtricepsextension",
+    "duration_s": 33.78,
+    "gt_start_s": 0.0,
+    "gt_end_s": 30.7,
+    "n_windows": 164
+  },
+  {
+    "series_id": 105,
+    "stem": "Overheadtricepsextension_20260728_201001",
+    "exercise": "Overheadtricepsextension",
+    "duration_s": 26.66,
+    "gt_start_s": 1.62,
+    "gt_end_s": 19.76,
+    "n_windows": 129
+  },
+  {
+    "series_id": 106,
+    "stem": "Overheadtricepsextension_20260728_201218",
+    "exercise": "Overheadtricepsextension",
+    "duration_s": 29.82,
+    "gt_start_s": 1.68,
+    "gt_end_s": 24.86,
+    "n_windows": 145
+  },
+  {
+    "series_id": 107,
+    "stem": "Overheadtricepsextension_20260804_181448",
+    "exercise": "Overheadtricepsextension",
+    "duration_s": 30.24,
+    "gt_start_s": 1.64,
+    "gt_end_s": 24.44,
+    "n_windows": 147
+  },
+  {
+    "series_id": 108,
+    "stem": "Overheadtricepsextension_20260808_142925",
+    "exercise": "Overheadtricepsextension",
+    "duration_s": 39.58,
+    "gt_start_s": 0.5,
+    "gt_end_s": 35.88,
+    "n_windows": 193
+  },
+  {
+    "series_id": 109,
+    "stem": "Overheadtricepsextension_20260808_143143",
+    "exercise": "Overheadtricepsextension",
+    "duration_s": 32.58,
+    "gt_start_s": 1.04,
+    "gt_end_s": 29.36,
+    "n_windows": 158
+  },
+  {
+    "series_id": 110,
+    "stem": "Pecfly_20260717_110002",
+    "exercise": "Pecfly",
+    "duration_s": 28.38,
+    "gt_start_s": 3.7,
+    "gt_end_s": 25.94,
+    "n_windows": 137
+  },
+  {
+    "series_id": 111,
+    "stem": "Pecfly_20260717_110250",
+    "exercise": "Pecfly",
+    "duration_s": 30.84,
+    "gt_start_s": 3.2,
+    "gt_end_s": 26.34,
+    "n_windows": 150
+  },
+  {
+    "series_id": 112,
+    "stem": "Pecfly_20260717_110554",
+    "exercise": "Pecfly",
+    "duration_s": 31.98,
+    "gt_start_s": 2.5,
+    "gt_end_s": 26.4,
+    "n_windows": 155
+  },
+  {
+    "series_id": 113,
+    "stem": "Pecfly_20260721_194732",
+    "exercise": "Pecfly",
+    "duration_s": 22.68,
+    "gt_start_s": 2.0,
+    "gt_end_s": 20.78,
+    "n_windows": 109
+  },
+  {
+    "series_id": 114,
+    "stem": "Pecfly_20260721_194928",
+    "exercise": "Pecfly",
+    "duration_s": 25.7,
+    "gt_start_s": 1.3,
+    "gt_end_s": 23.8,
+    "n_windows": 124
+  },
+  {
+    "series_id": 115,
+    "stem": "Pecfly_20260721_195212",
+    "exercise": "Pecfly",
+    "duration_s": 37.32,
+    "gt_start_s": 3.7,
+    "gt_end_s": 31.6,
+    "n_windows": 182
+  },
+  {
+    "series_id": 116,
+    "stem": "Pecfly_20260721_195551",
+    "exercise": "Pecfly",
+    "duration_s": 29.94,
+    "gt_start_s": 2.4,
+    "gt_end_s": 27.26,
+    "n_windows": 145
+  },
+  {
+    "series_id": 117,
+    "stem": "Pecfly_20260728_193046",
+    "exercise": "Pecfly",
+    "duration_s": 42.68,
+    "gt_start_s": 12.78,
+    "gt_end_s": 42.62,
+    "n_windows": 209
+  },
+  {
+    "series_id": 118,
+    "stem": "Pecfly_20260728_193338",
+    "exercise": "Pecfly",
+    "duration_s": 29.26,
+    "gt_start_s": 0.94,
+    "gt_end_s": 27.74,
+    "n_windows": 142
+  },
+  {
+    "series_id": 119,
+    "stem": "Pecfly_20260728_193647",
+    "exercise": "Pecfly",
+    "duration_s": 47.28,
+    "gt_start_s": 10.86,
+    "gt_end_s": 45.38,
+    "n_windows": 232
+  },
+  {
+    "series_id": 120,
+    "stem": "Pecfly_20260801_120909",
+    "exercise": "Pecfly",
+    "duration_s": 39.64,
+    "gt_start_s": 6.9,
+    "gt_end_s": 37.9,
+    "n_windows": 194
+  },
+  {
+    "series_id": 121,
+    "stem": "Pecfly_20260801_121808",
+    "exercise": "Pecfly",
+    "duration_s": 38.56,
+    "gt_start_s": 5.6,
+    "gt_end_s": 36.56,
+    "n_windows": 188
+  },
+  {
+    "series_id": 122,
+    "stem": "Pecfly_20260804_171202",
+    "exercise": "Pecfly",
+    "duration_s": 29.42,
+    "gt_start_s": 3.38,
+    "gt_end_s": 26.92,
+    "n_windows": 143
+  },
+  {
+    "series_id": 123,
+    "stem": "Pecfly_20260804_171448",
+    "exercise": "Pecfly",
+    "duration_s": 39.94,
+    "gt_start_s": 1.2,
+    "gt_end_s": 36.4,
+    "n_windows": 195
+  },
+  {
+    "series_id": 124,
+    "stem": "Pecfly_20260804_172156",
+    "exercise": "Pecfly",
+    "duration_s": 34.58,
+    "gt_start_s": 3.48,
+    "gt_end_s": 32.98,
+    "n_windows": 168
+  },
+  {
+    "series_id": 125,
+    "stem": "Pecfly_20260804_172717",
+    "exercise": "Pecfly",
+    "duration_s": 31.84,
+    "gt_start_s": 3.56,
+    "gt_end_s": 28.7,
+    "n_windows": 155
+  },
+  {
+    "series_id": 126,
+    "stem": "RDL_20260720_130857",
+    "exercise": "RDL",
+    "duration_s": 39.86,
+    "gt_start_s": 6.46,
+    "gt_end_s": 37.5,
+    "n_windows": 195
+  },
+  {
+    "series_id": 127,
+    "stem": "RDL_20260727_134357",
+    "exercise": "RDL",
+    "duration_s": 38.56,
+    "gt_start_s": 4.24,
+    "gt_end_s": 35.44,
+    "n_windows": 188
+  },
+  {
+    "series_id": 128,
+    "stem": "RDL_20260727_135524",
+    "exercise": "RDL",
+    "duration_s": 33.16,
+    "gt_start_s": 7.14,
+    "gt_end_s": 31.24,
+    "n_windows": 161
+  },
+  {
+    "series_id": 129,
+    "stem": "RDL_20260727_140004",
+    "exercise": "RDL",
+    "duration_s": 54.48,
+    "gt_start_s": 13.2,
+    "gt_end_s": 52.4,
+    "n_windows": 268
+  },
+  {
+    "series_id": 130,
+    "stem": "Reardelt_20260729_130645",
+    "exercise": "Reardelt",
+    "duration_s": 23.46,
+    "gt_start_s": 1.1,
+    "gt_end_s": 22.4,
+    "n_windows": 113
+  },
+  {
+    "series_id": 131,
+    "stem": "Reardelt_20260729_131051",
+    "exercise": "Reardelt",
+    "duration_s": 33.6,
+    "gt_start_s": 1.72,
+    "gt_end_s": 32.2,
+    "n_windows": 164
+  },
+  {
+    "series_id": 132,
+    "stem": "Reardelt_20260729_131536",
+    "exercise": "Reardelt",
+    "duration_s": 27.9,
+    "gt_start_s": 0.74,
+    "gt_end_s": 26.26,
+    "n_windows": 135
+  },
+  {
+    "series_id": 133,
+    "stem": "Reardelt_20260729_131839",
+    "exercise": "Reardelt",
+    "duration_s": 38.4,
+    "gt_start_s": 1.3,
+    "gt_end_s": 37.02,
+    "n_windows": 188
+  },
+  {
+    "series_id": 134,
+    "stem": "Reardelt_20260801_121011",
+    "exercise": "Reardelt",
+    "duration_s": 26.28,
+    "gt_start_s": 0.34,
+    "gt_end_s": 25.1,
+    "n_windows": 127
+  },
+  {
+    "series_id": 135,
+    "stem": "Reardelt_20260801_121435",
+    "exercise": "Reardelt",
+    "duration_s": 28.4,
+    "gt_start_s": 0.3,
+    "gt_end_s": 27.3,
+    "n_windows": 138
+  },
+  {
+    "series_id": 136,
+    "stem": "Reardelt_20260801_121913",
+    "exercise": "Reardelt",
+    "duration_s": 31.82,
+    "gt_start_s": 0.38,
+    "gt_end_s": 30.8,
+    "n_windows": 155
+  },
+  {
+    "series_id": 137,
+    "stem": "Reardelt_20260801_122612",
+    "exercise": "Reardelt",
+    "duration_s": 43.7,
+    "gt_start_s": 0.82,
+    "gt_end_s": 42.0,
+    "n_windows": 214
+  },
+  {
+    "series_id": 138,
+    "stem": "Reardelt_20260806_120114",
+    "exercise": "Reardelt",
+    "duration_s": 31.28,
+    "gt_start_s": 1.3,
+    "gt_end_s": 30.56,
+    "n_windows": 152
+  },
+  {
+    "series_id": 139,
+    "stem": "Reardelt_20260806_121342",
+    "exercise": "Reardelt",
+    "duration_s": 41.38,
+    "gt_start_s": 0.12,
+    "gt_end_s": 39.94,
+    "n_windows": 202
+  },
+  {
+    "series_id": 140,
+    "stem": "Squat_20260720_122808",
+    "exercise": "Squat",
+    "duration_s": 39.24,
+    "gt_start_s": 12.0,
+    "gt_end_s": 36.72,
+    "n_windows": 192
+  },
+  {
+    "series_id": 141,
+    "stem": "Squat_20260720_123112",
+    "exercise": "Squat",
+    "duration_s": 39.86,
+    "gt_start_s": 12.64,
+    "gt_end_s": 36.8,
+    "n_windows": 195
+  },
+  {
+    "series_id": 142,
+    "stem": "Squat_20260720_124058",
+    "exercise": "Squat",
+    "duration_s": 74.1,
+    "gt_start_s": 8.5,
+    "gt_end_s": 50.14,
+    "n_windows": 366
+  },
+  {
+    "series_id": 143,
+    "stem": "Squat_20260720_124707",
+    "exercise": "Squat",
+    "duration_s": 59.32,
+    "gt_start_s": 16.86,
+    "gt_end_s": 56.7,
+    "n_windows": 292
+  },
+  {
+    "series_id": 144,
+    "stem": "Squat_20260724_130058",
+    "exercise": "Squat",
+    "duration_s": 36.98,
+    "gt_start_s": 7.92,
+    "gt_end_s": 34.0,
+    "n_windows": 180
+  },
+  {
+    "series_id": 145,
+    "stem": "Squat_20260724_130329",
+    "exercise": "Squat",
+    "duration_s": 37.74,
+    "gt_start_s": 12.9,
+    "gt_end_s": 35.0,
+    "n_windows": 184
+  },
+  {
+    "series_id": 146,
+    "stem": "Squat_20260724_130749",
+    "exercise": "Squat",
+    "duration_s": 48.86,
+    "gt_start_s": 15.58,
+    "gt_end_s": 45.92,
+    "n_windows": 240
+  },
+  {
+    "series_id": 147,
+    "stem": "Squat_20260724_131308",
+    "exercise": "Squat",
+    "duration_s": 57.06,
+    "gt_start_s": 14.76,
+    "gt_end_s": 53.42,
+    "n_windows": 281
+  },
+  {
+    "series_id": 148,
+    "stem": "Squat_20260727_131737",
+    "exercise": "Squat",
+    "duration_s": 46.92,
+    "gt_start_s": 14.56,
+    "gt_end_s": 44.3,
+    "n_windows": 230
+  },
+  {
+    "series_id": 149,
+    "stem": "Squat_20260727_132725",
+    "exercise": "Squat",
+    "duration_s": 58.3,
+    "gt_start_s": 18.66,
+    "gt_end_s": 40.18,
+    "n_windows": 287
+  },
+  {
+    "series_id": 150,
+    "stem": "Squat_20260727_133224",
+    "exercise": "Squat",
+    "duration_s": 60.44,
+    "gt_start_s": 16.42,
+    "gt_end_s": 57.4,
+    "n_windows": 298
+  },
+  {
+    "series_id": 151,
+    "stem": "Underhandtricepsextension_20260728_195714",
+    "exercise": "Underhandtricepsextension",
+    "duration_s": 27.68,
+    "gt_start_s": 2.04,
+    "gt_end_s": 26.6,
+    "n_windows": 134
+  },
+  {
+    "series_id": 152,
+    "stem": "Underhandtricepsextension_20260728_200217",
+    "exercise": "Underhandtricepsextension",
+    "duration_s": 31.26,
+    "gt_start_s": 1.0,
+    "gt_end_s": 28.26,
+    "n_windows": 152
+  },
+  {
+    "series_id": 153,
+    "stem": "Underhandtricepsextension_20260804_175326",
+    "exercise": "Underhandtricepsextension",
+    "duration_s": 31.16,
+    "gt_start_s": 2.58,
+    "gt_end_s": 29.3,
+    "n_windows": 151
+  },
+  {
+    "series_id": 154,
+    "stem": "Underhandtricepsextension_20260804_175637",
+    "exercise": "Underhandtricepsextension",
+    "duration_s": 30.48,
+    "gt_start_s": 2.72,
+    "gt_end_s": 29.42,
+    "n_windows": 148
+  },
+  {
+    "series_id": 155,
+    "stem": "Underhandtricepsextension_20260804_180100",
+    "exercise": "Underhandtricepsextension",
+    "duration_s": 25.34,
+    "gt_start_s": 0.48,
+    "gt_end_s": 24.3,
+    "n_windows": 122
+  },
+  {
+    "series_id": 156,
+    "stem": "Underhandtricepsextension_20260804_180551",
+    "exercise": "Underhandtricepsextension",
+    "duration_s": 28.08,
+    "gt_start_s": 2.8,
+    "gt_end_s": 27.04,
+    "n_windows": 136
+  }
+]

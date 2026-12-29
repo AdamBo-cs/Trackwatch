@@ -17,23 +17,18 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import com.example.trackwatch.presentation.sync.FileUploader
+import com.example.trackwatch.presentation.sync.SyncScheduler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.File
-import java.net.HttpURLConnection
-import java.net.URL
 
 /**
  * Écran dédié au mode continu (enregistrement automatique d'une séance d'1 h
  * avec écran éteint possible + synchronisation vers /api/upload/continuous).
  */
 class ContinuousModeActivity : ComponentActivity() {
-
-    // Adresse IP locale du serveur FastAPI sur le réseau Wi-Fi
-    private val SERVER_IP = "192.168.1.56"
-    private val SERVER_PORT = "8000"
 
     private lateinit var tvStatus: TextView
     private lateinit var btnToggle: Button
@@ -158,46 +153,21 @@ class ContinuousModeActivity : ComponentActivity() {
             return
         }
 
-        val urlString = "http://$SERVER_IP:$SERVER_PORT/api/upload/continuous"
         Toast.makeText(this, "Envoi de ${files.size} série(s)...", Toast.LENGTH_SHORT).show()
 
         CoroutineScope(Dispatchers.IO).launch {
-            var ok = 0
-            var ko = 0
-            for (file in files) {
-                if (envoyerFichier(file, urlString)) {
-                    ok++
-                    file.delete()
-                } else {
-                    ko++
-                }
+            val res = FileUploader.syncContinuousFiles(this@ContinuousModeActivity)
+            if (res.failed > 0) {
+                SyncScheduler.enqueue(this@ContinuousModeActivity)
             }
             withContext(Dispatchers.Main) {
-                Toast.makeText(this@ContinuousModeActivity, "Sync continu: $ok OK / $ko err", Toast.LENGTH_LONG).show()
+                Toast.makeText(
+                    this@ContinuousModeActivity,
+                    "Sync continu: ${res.sent} OK / ${res.failed} err",
+                    Toast.LENGTH_LONG
+                ).show()
                 rafraichirUi()
             }
-        }
-    }
-
-    private fun envoyerFichier(file: File, urlString: String): Boolean {
-        return try {
-            val conn = (URL(urlString).openConnection() as HttpURLConnection).apply {
-                requestMethod = "POST"
-                doOutput = true
-                connectTimeout = 5000
-                readTimeout = 10000
-                setRequestProperty("File-Name", file.name)
-                setRequestProperty("Content-Type", "application/octet-stream")
-            }
-            conn.outputStream.use { out ->
-                file.inputStream().use { inp -> inp.copyTo(out) }
-            }
-            val code = conn.responseCode
-            conn.disconnect()
-            code in 200..299
-        } catch (e: Exception) {
-            e.printStackTrace()
-            false
         }
     }
 }

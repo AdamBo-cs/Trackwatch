@@ -4,6 +4,7 @@ import android.content.Context
 import org.tensorflow.lite.Interpreter
 import java.io.File
 import java.io.FileInputStream
+import com.example.trackwatch.presentation.sync.SyncScheduler
 import java.nio.MappedByteBuffer
 import java.nio.channels.FileChannel
 import java.text.SimpleDateFormat
@@ -263,6 +264,7 @@ class SignalProcessor(private val context: Context) {
                     }
                 }
             }
+            SyncScheduler.enqueue(context)
         } catch (e: Exception) {
             e.printStackTrace()
         }
